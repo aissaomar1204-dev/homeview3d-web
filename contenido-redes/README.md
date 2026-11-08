@@ -67,18 +67,31 @@ HomeView. Cierre neutro en todos, también en el debate y el humor: la pregunta 
 ## Serie «Casas imposibles» (para crecer, desde noviembre de 2026)
 
 Un pueblo o una casa de España por capítulo, de unos 40 s, todo dibujado con código. El giro de cada capítulo es el
-corte de la casa («así es por dentro») y el cierre une la casa con los planos. Cierre neutro: la pregunta («¿Vivirías
-aquí?») va en el caption. Guiones y fuentes en `guiones/casas-imposibles.md`. Carpetas `ciNN-lugar`.
+corte de la casa («así es por dentro») y el cierre dice en una frase qué tiene de imposible (en el ci01 lo une con el
+plano; en el ci02 Álvaro quitó la frase del plano). Cierre neutro: la pregunta («¿Vivirías aquí?») va en el caption. Guiones y fuentes en `guiones/casas-imposibles.md`. Carpetas `ciNN-lugar`.
 
 | Nº | Título | Estado | Duración | Ángulo |
 | --- | --- | --- | --- | --- |
 | ci01 | Setenil de las Bodegas | Hecho | 0:46 | Calles enteras bajo la roca, en el cañón del Guadalporcún; «septem nihil» |
-| ci02 | Casas Colgadas de Cuenca | Idea | | Colgadas sobre la hoz del Huécar desde el siglo XV; hoy, museo de arte abstracto (1966) |
+| ci02 | Casas Colgadas de Cuenca | Hecho | 0:37 | Balcones de madera sobre el vacío de la hoz del Huécar; desde 1966, «el pequeño museo más bello del mundo» |
 | ci03 | Guadix | Idea | | Unas 2.000 casas cueva a 18-20 °C todo el año (falta fuente oficial) |
 | ci04 | Castellfollit de la Roca | Idea | | Casas al borde de un acantilado de basalto de unos 50 m |
 | ci05 | Pallozas de Os Ancares | Idea | | Casas redondas con techo de paja; personas y animales bajo el mismo techo |
 | ci06 | Alcalá del Júcar | Idea | | Casas cueva que atraviesan la montaña (las fuentes no coinciden en medidas ni fechas) |
 | ci07 | La casa estrecha de Valencia | Idea | | Una fachada de poco más de un metro (sin decir «la más estrecha»: no está comprobado) |
+
+## Serie «¿Ves el fallo?» (viral con el producto, desde noviembre de 2026)
+
+Un reto de unos 25 s: un plano de ejemplo con un fallo escondido, una lupa que lo busca, la pista y el giro en 3D, donde
+el fallo se ve solo («En el plano, el fallo hay que buscarlo. En 3D, se ve solo.»). Mezcla el formato viral con lo que
+hace HomeView sin vender en la voz. Planos de ejemplo, nunca de clientes ni de `cs_04` (Álvaro, 2026-11-08). Cierre
+neutro; el caption pide decir en qué segundo lo viste. Guiones y reglas en `guiones/ves-el-fallo.md`. Carpetas `vfNN-titulo`.
+
+| Nº | Título | Estado | Duración | Ángulo |
+| --- | --- | --- | --- | --- |
+| vf01 | Las dos puertas | Hecho | 0:23 | La del baño y la del dormitorio abren hacia la misma esquina y chocan; corredera en el muro |
+| vf02 | La barra y la ventana | Idea | | El plano no dice alturas: la barra es más alta que la ventana (falta fuente de la altura de una barra) |
+| vf03 | El baño bajo la escalera | Idea | | El fallo está encima: bajo la escalera no se cabe de pie |
 
 ## Qué hay en cada carpeta de vídeo
 

@@ -22,6 +22,8 @@ Imágenes en `homeview3d-web/public/assets/` (`home/img/`, `img/`, `hero/`, `vid
 | re01 · 300.000 € (tanda del sector) | Ninguna imagen de HomeView. Dibujados nuevos: fajo de billetes con faja, plano de un piso de ejemplo que se dibuja y se encoge (72 → 59 → 48 m²), tres planos a la misma escala, Madrid dentro de Málaga con la diferencia en rojo, paredes en rojo («construidos») y sello «SIN IMPUESTOS» |
 | re02 · El ranking (tanda del sector) | Ninguna imagen de HomeView. Dibujados nuevos: mapa de España en línea con Baleares y Canarias en recuadro, cámara que viaja (norte, Baleares, Costa del Sol), casas en el mapa con la altura según el precio, tabla del top 5 con huecos que se llenan, islas que se encienden, dos baldosas de 1 m² con columnas (una diez veces más alta) |
 | ci01 · Setenil (serie «Casas imposibles») | Ninguna imagen de HomeView. Dibujados nuevos: casa blanca bajo una roca, mapa pequeño con chincheta, corte del cañón con casas bajo la roca y zoom, lado del sol y de la sombra, corte de una casa con la roca de techo y la fachada, línea del tiempo de 5.000 años con la pirámide de Guiza, torreón con siete flechas, casa con la montaña detrás (tachada) y la roca que baja a hacerle de techo, plano de una calle con la roca encima |
+| ci02 · Cuenca (serie «Casas imposibles») | Ninguna imagen de HomeView. Dibujados nuevos: casa colgada de lado al borde de un cortado con la otra orilla y el río, mapa pequeño con chincheta en Cuenca, la hoz de frente con una fila de casas colgadas que se borran hasta quedar tres, corte de la casa con base de piedra, tres plantas y balcones de madera con jabalcones, flecha del vacío, muebles que se van y cuadros abstractos que llegan, cita en grande sobre las tres casas, línea roja donde termina la roca y balcones que crecen por encima del vacío |
+| vf01 · Las dos puertas (serie «¿Ves el fallo?») | Ninguna imagen de HomeView. Dibujados nuevos: plano de ejemplo de baño, pasillo, dormitorio y salón con las hojas entreabiertas, lupa que recorre el plano, arcos de puertas que parpadean, zoom a la esquina con los dos barridos en rojo y el cruce, la esquina en isométrico con dos puertas que chocan (estrella y sacudida), corredera que se mete en el muro con su silueta discontinua, plano y 3D en dos tarjetas |
 
 Repetidos entre 03 y 01: plano en líneas, pantallas del móvil, promoción de día y de noche y la casa reservada.
 A partir de ahora quedan **gastados** y no se vuelven a usar.
@@ -61,4 +63,7 @@ diferencia en rojo, el sello «sin impuestos» (re01; la plantilla de comparativ
 crecen según el precio y la tabla con huecos, las columnas sobre baldosas de 1 m² (re02; la plantilla de ranking sí se puede
 repetir con otros datos), el corte del cañón con la cámara que
 entra en una calle, la línea del tiempo hacia atrás, la torre con flechas que rebotan (ci01; el corte «así es por dentro»
-y el plano con la roca se repiten como plantilla de la serie).
+y el plano con la roca se repiten como plantilla de la serie), la fila de casas que se borran hasta quedar unas pocas, los
+muebles que se van y llegan los cuadros, la cita en grande palabra a palabra, la línea roja del borde con lo que sigue más
+allá (ci02), la puerta que choca con otra y la corredera que entra en el muro (vf01; la lupa, el zoom al fallo en rojo y
+las dos tarjetas «En el plano / En 3D» se repiten como plantilla de la serie).

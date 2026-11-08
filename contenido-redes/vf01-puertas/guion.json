@@ -1,0 +1,16 @@
+{
+  "titulo": "¿Ves el fallo en este plano?",
+  "nota": "Serie «¿Ves el fallo?», capítulo 1: las dos puertas. Plano de ejemplo (no es de ningún cliente): la puerta del baño y la del dormitorio abren hacia la misma esquina del pasillo; con la del baño abierta, la del dormitorio choca con ella a unos 20°. Arreglo: corredera que se esconde dentro del muro. Cierre neutro: tras la última frase, el logo en silencio; la pregunta va en el caption. En la voz, «tres de» por «3D».",
+  "fragmentos": [
+    {"n": 1, "escena": 1, "texto": "¿Ves el fallo en este plano?", "pausa": 0.5},
+    {"n": 2, "escena": 1, "texto": "Míralo bien.", "pausa": 0.5, "hueco": 1.5},
+    {"n": 3, "escena": 1, "texto": "Una pista: las puertas.", "pausa": 0.5, "hueco": 0.6},
+    {"n": 4, "escena": 1, "texto": "Las dos abren hacia la misma esquina.", "pausa": 0.5},
+    {"n": 5, "escena": 2, "texto": "Si sales del baño justo cuando alguien entra en el dormitorio…", "pausa": 0.1},
+    {"n": 6, "escena": 2, "texto": "las dos puertas chocan.", "pausa": 0.5},
+    {"n": 7, "escena": 2, "texto": "¿La solución?", "pausa": 0.2},
+    {"n": 8, "escena": 2, "texto": "Una corredera que se esconde dentro del muro.", "pausa": 0.5},
+    {"n": 9, "escena": 3, "texto": "En el plano, el fallo hay que buscarlo.", "pausa": 0.2},
+    {"n": 10, "escena": 3, "texto": "En 3D, se ve solo.", "pausa": 2.0}
+  ]
+}

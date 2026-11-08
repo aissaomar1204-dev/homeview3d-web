@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cuenca · escena</title>
+<style>
+@font-face { font-family: "Gloock"; src: url("assets/fonts/gloock.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; }
+:root { --sky: #D3E1EE; --ink: #0E1B2B; --ink-3: #4F6175; --accent: #1F5F9E; --stamp: #B3261E; --paper: #fff; --soft: #E4EDF6; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 540px; height: 960px; overflow: hidden; background: var(--sky); }
+#stage {
+  position: relative; width: 540px; height: 960px; overflow: hidden; background: var(--sky);
+  background-image: linear-gradient(rgb(14 27 43 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(14 27 43 / .045) 1px, transparent 1px);
+  background-size: 30px 30px; background-position: 15px 15px;
+  font-family: "Hanken Grotesk", Arial, sans-serif; color: var(--ink);
+}
+.sc { position: absolute; inset: 0; opacity: 0; }
+.abs { position: absolute; display: block; }
+svg.full { position: absolute; inset: 0; width: 540px; height: 960px; overflow: visible; }
+#sub { position: absolute; left: 30px; right: 30px; top: 128px; z-index: 50; text-align: center; font: 700 30px/1.2 "Hanken Grotesk"; color: var(--ink); }
+#sub span { opacity: 0; }
+#sub span.on { opacity: 1; }
+.big { position: absolute; left: 24px; right: 24px; text-align: center; font: 400 50px/1.05 "Gloock", Georgia, serif; color: var(--ink); z-index: 20; }
+#cita span { display: inline-block; opacity: 0; }
+.chip { position: absolute; z-index: 30; background: var(--paper); color: var(--ink); white-space: nowrap; font: 700 19px/1 "Hanken Grotesk"; padding: 12px 17px; border-radius: 999px; box-shadow: 0 10px 24px -10px rgb(14 27 43 / .55), 0 0 0 1px rgb(14 27 43 / .08); }
+.chip.ok { background: var(--accent); color: #fff; }
+.chip.mal { color: var(--stamp); }
+.tag { position: absolute; left: 0; right: 0; text-align: center; z-index: 25; font: 600 14px "Hanken Grotesk"; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+#serie { position: absolute; left: 0; right: 0; top: 74px; text-align: center; z-index: 50; font: 700 16px "Hanken Grotesk"; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 · la pregunta, la casa colgada y el mapa -->
+  <div class="sc" id="s1">
+    <div class="big" id="b1" style="top:112px">¿Vivirías en una casa colgada sobre el vacío?</div>
+    <svg class="full" viewBox="0 0 540 960"><g id="hook"></g><g id="mapa"></g></svg>
+    <div class="chip ok" id="chipCiudad" style="left:50%;top:738px;opacity:0">Cuenca · Hoz del Huécar</div>
+  </div>
+
+  <!-- 2 · la hoz llena de casas colgadas; hoy quedan tres -->
+  <div class="sc" id="s2">
+    <svg class="full" viewBox="0 0 540 960"><g id="hoz"></g></svg>
+    <div class="chip ok" id="chipTres" style="left:50%;top:252px;opacity:0">Hoy quedan 3</div>
+    <div class="tag" style="top:800px">Dibujo de ejemplo</div>
+  </div>
+
+  <!-- 3 · la casa por dentro: la roca abajo, los balcones sobre el vacío; después, el museo -->
+  <div class="sc" id="s3">
+    <svg class="full" viewBox="0 0 540 960"><defs><clipPath id="clipCorte"><rect x="-20" y="222" width="580" height="568"/></clipPath></defs><g clip-path="url(#clipCorte)"><g id="corte"></g></g></svg>
+    <div class="chip" id="chipBase" style="left:150px;top:694px;opacity:0">Se apoya en la roca</div>
+    <div class="chip" id="chipBalcon" style="left:410px;top:602px;opacity:0">Balcones de madera</div>
+    <div class="chip ok" id="chipEdad" style="left:50%;top:250px;opacity:0">Desde la Edad Media</div>
+    <div class="chip ok" id="chipMuseo" style="left:50%;top:250px;opacity:0">Museo de Arte Abstracto Español · 1966</div>
+    <div class="tag" id="tagEjemplo" style="top:800px">Distribución de ejemplo</div>
+  </div>
+
+  <!-- 4 · «el pequeño museo más bello del mundo» -->
+  <div class="sc" id="s4">
+    <div class="chip" id="chipBarr" style="left:50%;top:250px;opacity:0">Alfred H. Barr</div>
+    <div class="tag" id="tagBarr" style="top:306px;opacity:0">Primer director del MoMA · Nueva York</div>
+    <div class="big" id="cita" style="top:362px;font-size:54px"></div>
+    <svg class="full" viewBox="0 0 540 960"><g id="museo"></g></svg>
+    <div class="tag" style="top:800px">Museo de Arte Abstracto Español · Cuenca</div>
+  </div>
+
+  <!-- 5 · la casa no termina donde termina la roca -->
+  <div class="sc" id="s5">
+    <svg class="full" viewBox="0 0 540 960"><defs><clipPath id="clipFin"><rect x="-20" y="222" width="580" height="556"/></clipPath></defs><g clip-path="url(#clipFin)"><g id="fin"></g></g></svg>
+    <div class="chip mal" id="chipRoca" style="left:136px;top:694px;opacity:0">Aquí termina la roca</div>
+    <div class="chip ok" id="chipSigue" style="left:50%;top:250px;opacity:0">Sigue por encima del vacío</div>
+    <img class="abs" id="logo" src="assets/lockup-horizontal.svg" style="left:120px;top:795px;width:300px;opacity:0">
+    <div class="abs" id="url" style="left:0;right:0;top:876px;text-align:center;font:600 20px 'Hanken Grotesk';color:#4F6175;opacity:0">homeview3d.com</div>
+  </div>
+
+  <div id="serie">Casas imposibles · 2</div>
+  <div id="sub"></div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const out = (x) => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+const pop = (t, a, d = .14) => { const p = prog(t, a, a + d); return { o: p, s: .7 + .3 * out(p) + .06 * Math.sin(p * Math.PI) }; };
+const NS = 'http://www.w3.org/2000/svg';
+const INK = '#0E1B2B', INK3 = '#4F6175', ACC = '#1F5F9E', STAMP = '#B3261E', SOFT = '#E4EDF6';
+const ROCA = '#E6D5B3', ROCA2 = '#CDB68A', TEJA = '#B5653A', WOOD = '#9A6A43', STONE = '#D9D0C1', LUZ = '#FFE7A8', OCRE = '#E0A63A';
+const f1 = (v) => (+v).toFixed(1);
+const f2 = (v) => (+v).toFixed(2);
+let TL = null;
+
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
+const poli = (pts, cerrar = true) => 'M' + pts.map((p) => p.map(f1).join(' ')).join('L') + (cerrar ? 'Z' : '');
+// trazo que se dibuja: p de 0 a 1
+const trazo = (e, p) => { e.setAttribute('pathLength', 1); e.setAttribute('stroke-dasharray', 1); e.setAttribute('stroke-dashoffset', f1(1 - p * 1.0001)); };
+
+// ---------- mapa pequeño (lon, lat; dibujo simplificado) ----------
+const PENINSULA = [
+  [-8.87, 41.87], [-8.90, 42.10], [-8.80, 42.25], [-8.95, 42.40], [-9.08, 42.58], [-9.04, 42.75], [-9.30, 42.92], [-9.20, 43.10],
+  [-9.20, 43.20], [-8.95, 43.32], [-8.55, 43.32], [-8.40, 43.38], [-8.25, 43.50], [-8.10, 43.65], [-7.87, 43.77], [-7.69, 43.79],
+  [-7.40, 43.70], [-7.04, 43.55], [-6.50, 43.57], [-6.05, 43.60], [-5.85, 43.66], [-5.66, 43.55], [-5.20, 43.48], [-4.60, 43.40],
+  [-4.00, 43.45], [-3.80, 43.47], [-3.40, 43.42], [-3.00, 43.38], [-2.60, 43.42], [-2.20, 43.32], [-1.79, 43.38],
+  [-1.60, 43.25], [-1.42, 43.27], [-1.30, 43.08], [-0.95, 42.98], [-0.70, 42.88], [-0.30, 42.82], [0.10, 42.70], [0.70, 42.85],
+  [0.95, 42.80], [1.45, 42.60], [1.73, 42.50], [2.00, 42.40], [2.55, 42.35], [3.15, 42.44], [3.32, 42.32],
+  [3.18, 42.22], [3.20, 41.90], [2.80, 41.65], [2.18, 41.38], [1.70, 41.22], [1.25, 41.11], [0.85, 40.85], [0.87, 40.70],
+  [0.55, 40.55], [0.20, 40.15], [-0.03, 39.98], [-0.32, 39.45], [-0.23, 39.17], [0.00, 38.90], [0.23, 38.73], [-0.10, 38.55],
+  [-0.48, 38.34], [-0.60, 38.15], [-0.75, 37.85], [-0.69, 37.63], [-0.98, 37.58], [-1.30, 37.55], [-1.58, 37.40], [-1.85, 37.20],
+  [-1.90, 36.95], [-2.19, 36.72], [-2.46, 36.83], [-2.80, 36.70], [-3.02, 36.74], [-3.52, 36.72], [-4.00, 36.75], [-4.42, 36.71],
+  [-4.65, 36.53], [-4.88, 36.50], [-5.15, 36.42], [-5.35, 36.16], [-5.60, 36.01],
+  [-5.95, 36.18], [-6.29, 36.53], [-6.44, 36.74], [-6.83, 37.10], [-7.10, 37.20], [-7.41, 37.18],
+  [-7.50, 37.55], [-7.25, 37.95], [-7.00, 38.20], [-7.30, 38.45], [-7.10, 38.80], [-7.02, 38.88], [-7.20, 39.10], [-7.35, 39.40],
+  [-7.53, 39.66], [-7.00, 39.67], [-6.90, 40.00], [-6.85, 40.25], [-6.80, 40.60], [-6.95, 41.00], [-6.70, 41.10], [-6.25, 41.50],
+  [-6.40, 41.70], [-6.55, 41.95], [-6.95, 41.95], [-7.20, 41.88], [-7.60, 41.85], [-8.10, 41.80], [-8.20, 42.05], [-8.60, 42.00],
+];
+const ISLAS = [
+  [[3.21, 39.96], [3.10, 39.90], [3.12, 39.83], [3.25, 39.75], [3.47, 39.71], [3.33, 39.54], [3.20, 39.40], [3.05, 39.27], [2.97, 39.33],
+    [2.79, 39.37], [2.73, 39.51], [2.62, 39.55], [2.52, 39.47], [2.38, 39.53], [2.35, 39.60], [2.55, 39.70], [2.70, 39.80], [2.92, 39.90]],
+  [[3.83, 40.00], [3.95, 40.06], [4.09, 40.09], [4.20, 40.03], [4.30, 39.88], [4.25, 39.82], [4.05, 39.90], [3.85, 39.93]],
+  [[1.30, 38.98], [1.40, 39.08], [1.52, 39.11], [1.60, 39.08], [1.58, 39.00], [1.53, 38.97], [1.45, 38.90], [1.38, 38.84], [1.30, 38.86], [1.22, 38.89], [1.26, 38.96]],
+];
+const CANARIAS = [
+  [[-13.42, 29.22], [-13.47, 29.05], [-13.80, 28.88], [-13.87, 28.95], [-13.70, 29.10]],
+  [[-13.85, 28.75], [-13.82, 28.45], [-14.00, 28.20], [-14.30, 28.10], [-14.50, 28.07], [-14.20, 28.30], [-14.05, 28.55], [-13.95, 28.72]],
+  [[-15.40, 28.15], [-15.38, 27.85], [-15.60, 27.73], [-15.82, 27.85], [-15.80, 28.05], [-15.62, 28.17]],
+  [[-16.12, 28.57], [-16.40, 28.40], [-16.70, 28.08], [-16.85, 28.30], [-16.90, 28.37], [-16.55, 28.42], [-16.35, 28.55]],
+  [[-17.10, 28.12], [-17.20, 28.02], [-17.33, 28.10], [-17.22, 28.20]],
+  [[-17.78, 28.85], [-17.90, 28.75], [-17.85, 28.50], [-17.75, 28.55], [-17.75, 28.75]],
+  [[-18.15, 27.80], [-17.88, 27.78], [-17.98, 27.65]],
+];
+const CUENCA = [-2.13, 40.07];
+const COS = Math.cos(40 * Math.PI / 180), MK = 26, MX = 270, MY = 610, MLON = -2.5, MLAT = 39.9;
+const mp = ([lon, lat]) => [MX + (lon - MLON) * COS * MK, MY + (MLAT - lat) * MK];
+
+// ---------- la casa colgada, vista de lado (corte) ----------
+const X0 = 66, X1 = 266, YT = 356, YS = 626, YB = 656;  // muros, suelo de la planta baja y base de piedra
+const PISOS = [536, 446];  // forjados que salen como balcones
+const BAL = 352;  // hasta dónde salen los balcones
+const ROCA_S = [[-20, 656], [70, 652], [160, 658], [266, 656], [278, 680], [272, 716], [288, 752], [282, 812], [-20, 812]];
+const TEJADO = [[50, 362], [166, 308], [282, 362]];
+const PUERTAS = [[470, 536], [380, 446]];  // huecos del muro de la hoz que dan a los balcones
+
+function balcones(g, color = WOOD) {
+  const b = el('g', {}, g);
+  PISOS.forEach((y) => {
+    el('path', { d: `M${X1} ${y + 48}L${BAL - 18} ${y + 7}`, stroke: color, 'stroke-width': 5, 'stroke-linecap': 'round' }, b);  // jabalcón
+    el('rect', { x: X1, y: y - 1, width: BAL - X1, height: 8, fill: color, stroke: INK, 'stroke-width': 1.6 }, b);
+    let d = ''; for (let x = X1 + 9; x < BAL - 2; x += 9) d += `M${x} ${y - 32}V${y - 1}`;
+    el('path', { d, stroke: color, 'stroke-width': 1.6 }, b);
+    el('path', { d: `M${X1} ${y - 33}H${BAL}V${y}`, stroke: color, 'stroke-width': 3.2, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, b);
+  });
+  return b;
+}
+function basePiedra(g) {
+  const b = el('g', {}, g);
+  el('rect', { x: X0, y: YS, width: X1 - X0, height: YB - YS, fill: STONE, stroke: INK, 'stroke-width': 2 }, b);
+  let d = `M${X0} ${(YS + YB) / 2}H${X1}`;
+  for (let x = X0 + 26; x < X1; x += 32) d += `M${x} ${YS}V${(YS + YB) / 2}M${x + 16} ${(YS + YB) / 2}V${YB}`;
+  el('path', { d, stroke: INK3, 'stroke-width': 1.2, fill: 'none' }, b);
+  return b;
+}
+function cuadro(g, x, y, w, h, tipo) {
+  const c = el('g', {}, g);
+  el('rect', { x, y, width: w, height: h, fill: '#fff', stroke: INK, 'stroke-width': 2 }, c);
+  const ix = x + 6, iy = y + 6, iw = w - 12, ih = h - 12;
+  if (tipo === 0) { el('rect', { x: ix, y: iy, width: iw * .55, height: ih, fill: STAMP }, c); el('rect', { x: ix + iw * .66, y: iy, width: iw * .12, height: ih, fill: INK }, c); }
+  if (tipo === 1) { el('circle', { cx: ix + iw * .38, cy: iy + ih * .5, r: Math.min(iw, ih) * .36, fill: ACC }, c); el('rect', { x: ix + iw * .66, y: iy + ih * .2, width: iw * .3, height: ih * .6, fill: OCRE }, c); }
+  if (tipo === 2) el('path', { d: `M${ix + 4} ${iy + ih * .75}Q${ix + iw * .3} ${iy} ${ix + iw * .55} ${iy + ih * .55}T${ix + iw - 4} ${iy + ih * .3}`, stroke: INK, 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, c);
+  if (tipo === 3) { el('rect', { x: ix, y: iy, width: iw, height: ih * .5, fill: OCRE }, c); el('rect', { x: ix + iw * .3, y: iy + ih * .5, width: iw * .4, height: ih * .5, fill: INK }, c); }
+  return c;
+}
+// casa colgada de frente (alzado), con dos balcones de madera
+function casaFrente(g, x, top, w, h, bottom) {
+  const c = el('g', {}, g);
+  el('path', { d: `M${x + 6} ${bottom + 16}L${x + 18} ${bottom}M${x + w - 6} ${bottom + 16}L${x + w - 18} ${bottom}`, stroke: WOOD, 'stroke-width': 4, 'stroke-linecap': 'round' }, c);
+  el('rect', { x, y: top, width: w, height: bottom - top, fill: '#fff', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }, c);
+  el('path', { d: `M${x - 3} ${top}H${x + w + 3}`, stroke: TEJA, 'stroke-width': 6, 'stroke-linecap': 'round' }, c);
+  [.3, .62].forEach((k) => {
+    const yb = top + (bottom - top) * k;
+    el('rect', { x: x + w * .34, y: yb - 30, width: w * .32, height: 30, fill: SOFT, stroke: ACC, 'stroke-width': 1.4 }, c);
+    let d = ''; for (let xx = x - 2; xx <= x + w + 2; xx += 7) d += `M${f1(xx)} ${f1(yb - 17)}V${f1(yb)}`;
+    el('path', { d, stroke: WOOD, 'stroke-width': 1.4 }, c);
+    el('path', { d: `M${x - 5} ${f1(yb - 18)}H${x + w + 5}`, stroke: WOOD, 'stroke-width': 2.6, 'stroke-linecap': 'round' }, c);
+    el('rect', { x: x - 5, y: yb, width: w + 10, height: 7, fill: WOOD, stroke: INK, 'stroke-width': 1.2 }, c);
+  });
+  el('rect', { x: x + w * .38, y: bottom - 26, width: w * .24, height: w * .24, fill: SOFT, stroke: ACC, 'stroke-width': 1.4 }, c);
+  return c;
+}
+
+// la hoz de frente: el cortado y las casas de arriba
+const FRENTE = [[-20, 540], [30, 532], [100, 536], [170, 530], [240, 535], [310, 529], [380, 534], [450, 530], [560, 536], [560, 772], [-20, 772]];
+const ALTOS = [172, 150, 196, 182, 208, 168, 186, 156];
+const QUEDAN = [3, 4, 5];
+const PIE = 532;  // donde se apoyan las casas
+
+let G = {};
+function build() {
+  // 1 · la casa colgada en el cortado, con la otra orilla y el río
+  const h = $('#hook');
+  G.hookRoca = el('path', { d: poli(ROCA_S), fill: ROCA, stroke: INK, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, h);
+  G.hookOtra = el('path', { d: poli([[440, 812], [454, 760], [448, 722], [470, 692], [466, 662], [500, 642], [560, 636], [560, 812]]), fill: ROCA, stroke: INK, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, h);
+  G.hookRio = el('path', { d: 'M286 798H446L444 812H284Z', fill: ACC, opacity: .5 }, h);
+  G.hookVetas = el('path', { d: 'M0 700Q90 690 180 704M10 760Q120 748 240 762M480 700Q520 694 556 700M470 770Q510 762 556 768', fill: 'none', stroke: ROCA2, 'stroke-width': 2, 'stroke-linecap': 'round' }, h);
+  G.hookCasa = el('g', {}, h);
+  basePiedra(G.hookCasa);
+  el('rect', { x: X0, y: YT, width: X1 - X0, height: YS - YT, fill: '#fff', stroke: INK, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, G.hookCasa);
+  el('path', { d: poli(TEJADO), fill: TEJA, stroke: INK, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, G.hookCasa);
+  [[96, 388], [196, 388], [96, 478], [196, 478], [146, 566]].forEach(([x, y]) => el('rect', { x, y, width: 30, height: 36, fill: SOFT, stroke: ACC, 'stroke-width': 1.8 }, G.hookCasa));
+  balcones(G.hookCasa);
+  // mapa
+  const m = $('#mapa');
+  G.mapaTierra = el('path', { d: poli(PENINSULA.map(mp)), fill: '#fff', stroke: INK, 'stroke-width': 1.8, 'stroke-linejoin': 'round' }, m);
+  G.mapaIslas = el('path', { d: ISLAS.map((p) => poli(p.map(mp))).join(''), fill: '#fff', stroke: INK, 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, m);
+  G.mapaCan = el('g', {}, m);
+  const qx = 352, qy = 690, q = 13;
+  el('rect', { x: qx, y: qy, width: 58, height: 26, rx: 4, fill: 'none', stroke: INK3, 'stroke-width': 1, 'stroke-dasharray': '3 3' }, G.mapaCan);
+  el('path', { d: CANARIAS.map((p) => poli(p.map(([lo, la]) => [qx + 4 + (lo + 18.2) * COS * q, qy + 3 + (29.3 - la) * q]))).join(''), fill: '#fff', stroke: INK, 'stroke-width': 1 }, G.mapaCan);
+  const [sx, sy] = mp(CUENCA);
+  G.pin = el('g', { transform: `translate(${f1(sx)} ${f1(sy)})` }, m);
+  G.pinHalo = el('circle', { r: 10, fill: STAMP, opacity: .25 }, G.pin);
+  el('path', { d: 'M0 0C-9 -12 -9 -24 0 -26C9 -24 9 -12 0 0Z', fill: STAMP, stroke: INK, 'stroke-width': 1.6 }, G.pin);
+  el('circle', { cy: -18, r: 3.2, fill: '#fff' }, G.pin);
+
+  // 2 · la hoz de frente, con casas colgadas a lo largo
+  const z = $('#hoz');
+  G.frente = el('path', { d: poli(FRENTE), fill: ROCA, stroke: INK, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, z);
+  G.frenteVetas = el('path', { d: 'M-10 600Q120 590 260 604T550 596M-10 668Q140 656 290 670T550 662M-10 730Q160 722 300 734T550 728', fill: 'none', stroke: ROCA2, 'stroke-width': 2, 'stroke-linecap': 'round' }, z);
+  G.frenteRio = el('path', { d: 'M-20 772H560V790H-20Z', fill: ACC, opacity: .45 }, z);
+  G.casas = ALTOS.map((alto, i) => {
+    const x = 12 + i * 65, w = 59, top = PIE - alto;
+    const fantasma = el('g', { opacity: 0 }, z);
+    el('rect', { x, y: top, width: w, height: alto, fill: 'none', stroke: INK3, 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }, fantasma);
+    const g = el('g', {}, z);
+    casaFrente(g, x, top, w, alto, PIE);
+    const luz = el('rect', { x: x - 7, y: top - 7, width: w + 14, height: alto + 30, rx: 6, fill: 'none', stroke: ACC, 'stroke-width': 4, opacity: 0 }, z);
+    return { g, fantasma, luz, x, top };
+  });
+
+  // 3 · el corte de la casa colgada
+  const k = $('#corte');
+  G.rocaCorte = el('path', { d: poli(ROCA_S), fill: ROCA, stroke: INK, 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, k);
+  el('path', { d: 'M0 708Q90 698 180 712M10 770Q120 758 240 772', fill: 'none', stroke: ROCA2, 'stroke-width': 2.2, 'stroke-linecap': 'round' }, k);
+  basePiedra(k);
+  el('rect', { x: X0, y: YT, width: X1 - X0, height: YS - YT, fill: '#fff' }, k);
+  el('path', { d: poli(TEJADO), fill: TEJA, stroke: INK, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, k);
+  // muros y forjados cortados (gruesos); el muro de la hoz tiene puertas a los balcones
+  el('path', { d: `M${X0} ${YT}V${YS}M${X1} ${YT}V380M${X1} 446V470M${X1} 536V${YS}M${X0 - 4} ${YT}H${X1 + 4}M${X0} 536H${X1}M${X0} 446H${X1}`,
+    stroke: INK, 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'square' }, k);
+  PUERTAS.forEach(([a, b]) => el('rect', { x: X1 - 3, y: a, width: 6, height: b - a, fill: SOFT, stroke: ACC, 'stroke-width': 1.4 }, k));
+  balcones(k);
+  // muebles de ejemplo, un grupo por planta (se van cuando la casa pasa a ser museo)
+  G.muebles = [el('g', {}, k), el('g', {}, k), el('g', {}, k)];
+  const [mb, m1, m2] = G.muebles;
+  el('path', { d: 'M108 590H200M118 590V626M190 590V626', stroke: INK, 'stroke-width': 2.6, fill: 'none', 'stroke-linecap': 'round' }, mb);
+  el('path', { d: 'M96 626V600H112V626M96 600V574M212 626V600H196V626M212 600V574', stroke: INK, 'stroke-width': 2.2, fill: 'none', 'stroke-linejoin': 'round' }, mb);
+  el('path', { d: 'M154 540V556M142 568H166L160 556H148Z', fill: LUZ, stroke: INK, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, mb);
+  el('path', { d: 'M92 536V506Q92 498 100 498H186Q194 498 194 506V536M92 516H194M104 498V484Q104 478 112 478H176Q184 478 184 484V498', fill: '#fff', stroke: INK, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, m1);
+  el('path', { d: 'M226 536V472M214 472H238L232 458H220Z', fill: LUZ, stroke: INK, 'stroke-width': 1.8, 'stroke-linejoin': 'round' }, m1);
+  el('path', { d: 'M92 446V398', stroke: INK, 'stroke-width': 4, 'stroke-linecap': 'round' }, m2);
+  el('rect', { x: 94, y: 418, width: 112, height: 14, rx: 3, fill: '#fff', stroke: INK, 'stroke-width': 2 }, m2);
+  el('rect', { x: 124, y: 414, width: 82, height: 18, rx: 3, fill: SOFT, stroke: INK, 'stroke-width': 1.6 }, m2);
+  el('rect', { x: 98, y: 409, width: 24, height: 9, rx: 3, fill: '#fff', stroke: INK, 'stroke-width': 1.6 }, m2);
+  el('path', { d: 'M100 432V446M200 432V446', stroke: INK, 'stroke-width': 2.2 }, m2);
+  // cuadros abstractos de ejemplo (el museo)
+  G.cuadros = [[94, 556, 52, 42, 0], [170, 552, 72, 50, 1], [92, 466, 88, 50, 2], [198, 472, 44, 40, 3], [94, 376, 60, 46, 1], [172, 372, 70, 54, 0]]
+    .map(([x, y, w, hh, tipo]) => { const c = cuadro(k, x, y, w, hh, tipo); c.setAttribute('opacity', 0); return c; });
+  // marcas: la base sobre la roca y los balcones sobre el vacío
+  G.baseLuz = el('path', { d: `M${X0 - 6} ${YS - 6}H${X1 + 6}V${YB + 4}L${X1 + 14} 682M${X0 - 6} ${YS - 6}V${YB + 4}H${X1 + 6}`, stroke: ACC, 'stroke-width': 4.5, fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: 0 }, k);
+  G.balconLuz = el('path', { d: PISOS.map((y) => `M${X1 + 2} ${y - 40}H${BAL + 6}V${y + 12}L${X1 + 2} ${y + 56}Z`).join(''), stroke: ACC, 'stroke-width': 4, fill: ACC, 'fill-opacity': .12, 'stroke-linejoin': 'round', opacity: 0 }, k);
+  G.vacio = el('g', { opacity: 0 }, k);
+  el('path', { d: 'M410 664V758', stroke: INK3, 'stroke-width': 2.2, 'stroke-dasharray': '6 6' }, G.vacio);
+  el('path', { d: 'M401 746L410 762L419 746', stroke: INK3, 'stroke-width': 2.4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, G.vacio);
+  el('text', { x: 426, y: 718, style: "font:700 17px 'Hanken Grotesk';fill:#4F6175;letter-spacing:.06em" }, G.vacio).textContent = 'VACÍO';
+
+  // 4 · las tres casas de hoy, pequeñas, bajo la cita
+  const mu = $('#museo');
+  el('path', { d: 'M120 748Q180 740 270 746T420 744V786H120Z', fill: ROCA, stroke: INK, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, mu);
+  [[170, 128], [238, 152], [306, 136]].forEach(([x, alto]) => casaFrente(mu, x, 746 - alto, 64, alto, 746));
+  const cita = $('#cita');
+  cita.innerHTML = ['«El', 'pequeño', 'museo', 'más', 'bello', 'del', 'mundo»'].map((w) => `<span>${w}</span>`).join(' ');
+
+  // 5 · la línea donde termina la roca, y la casa que sigue por encima del vacío
+  const fi = $('#fin');
+  const defs = el('defs', {}, fi), cp = el('clipPath', { id: 'clipRocaFin' }, defs);
+  el('path', { d: poli(ROCA_S) }, cp);
+  G.finRoca = el('path', { d: poli(ROCA_S), fill: ROCA, 'fill-opacity': .4, stroke: INK, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, fi);
+  G.finRayas = el('g', { 'clip-path': 'url(#clipRocaFin)', opacity: 0 }, fi);
+  for (let i = -8; i < 14; i++) el('path', { d: `M${i * 30} 812L${i * 30 + 160} 652`, stroke: ROCA2, 'stroke-width': 1.6 }, G.finRayas);
+  G.finCasa = el('path', { d: `M${X0} ${YB}V${YT}H${X1}V${YB}M${X0} ${YS}H${X1}M${X0} 536H${X1}M${X0} 446H${X1}` + poli(TEJADO), fill: '#fff', stroke: INK, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, fi);
+  G.finVacio = el('g', { opacity: 0 }, fi);
+  const cv = el('clipPath', { id: 'clipVacioFin' }, defs);
+  el('rect', { x: X1 + 26, y: 590, width: 150, height: 188 }, cv);
+  const rv = el('g', { 'clip-path': 'url(#clipVacioFin)' }, G.finVacio);
+  for (let i = 0; i < 16; i++) el('path', { d: `M${X1 + i * 16 - 60} 778L${X1 + i * 16 + 60} 590`, stroke: ACC, 'stroke-width': 1.4, opacity: .5 }, rv);
+  el('text', { x: X1 + 101, y: 700, 'text-anchor': 'middle', style: "font:700 17px 'Hanken Grotesk';fill:#1F5F9E;letter-spacing:.06em" }, G.finVacio).textContent = 'VACÍO';
+  G.finBal = el('g', {}, fi); balcones(G.finBal, ACC);
+  G.finLinea = el('path', { d: `M${X1} 236V778`, stroke: STAMP, 'stroke-width': 3.2, fill: 'none' }, fi);
+}
+
+let lastSub = -1;
+function subtitles(t) {
+  const s = $('#sub');
+  const f = TL.fragmentos.find((x) => t >= x.start - .05 && t < x.end + Math.max(.15, Math.min(.45, x.pausa * .35)));
+  // las frases largas con dos puntos se enseñan en dos partes, para no pasar de dos líneas
+  let desde = 0, hasta = f ? f.palabras.length : 0;
+  if (f && f.texto.length > 58) {
+    const j = f.palabras.findIndex((w, i) => i < f.palabras.length - 1 && w.w.endsWith(':'));
+    if (j >= 0) { if (t >= f.palabras[j + 1].t - .05) desde = j + 1; else hasta = j + 1; }
+  }
+  const id = f && !f.ocultar ? f.n * 100 + desde : -1;
+  if (id !== lastSub) { s.innerHTML = id === -1 ? '' : f.palabras.slice(desde, hasta).map((w) => `<span>${w.w}</span>`).join(' '); lastSub = id; }
+  if (id !== -1) s.querySelectorAll('span').forEach((x, i) => x.classList.toggle('on', t >= f.palabras[desde + i].t));
+}
+
+const chip = (s, t, a, centrado = true) => { const p = pop(t, a, .2); $(s).style.opacity = p.o; $(s).style.transform = `${centrado ? 'translateX(-50%) ' : ''}scale(${p.s})`; return p.o; };
+const pulso = (t, a, d = 1.1) => Math.sin(Math.PI * prog(t, a, a + d));
+
+function render(t) {
+  const C = TL.cues, E = TL.escenas, ES = {}; E.forEach((e) => ES[e.n] = e);
+  E.forEach((e, i) => {
+    const s = $('#s' + e.n); if (!s) return;
+    const inn = i === 0 ? 1 : prog(t, e.start, e.start + .12);
+    const outp = i === E.length - 1 ? 0 : prog(t, e.end, e.end + .12);
+    s.style.opacity = inn * (1 - outp);
+  });
+  const F = {}; TL.fragmentos.forEach((f) => F[f.n] = f);
+
+  // ---- 1 · la casa colgada se dibuja; con la frase 2 sube y sale el mapa ----
+  { const d = ease(prog(t, .1, 1.2));
+    [G.hookRoca, G.hookOtra].forEach((e) => { trazo(e, d); e.setAttribute('fill-opacity', prog(t, .7, 1.2)); });
+    G.hookVetas.setAttribute('opacity', prog(t, 1.0, 1.4)); G.hookRio.setAttribute('opacity', .5 * prog(t, 1.0, 1.4));
+    const c = prog(t, .8, 1.5);
+    G.hookCasa.setAttribute('opacity', c); G.hookCasa.setAttribute('transform', `translate(0 ${f1(-24 * (1 - out(c)))})`);
+    const sube = ease(prog(t, F[2].start - .15, F[2].start + .45));
+    $('#b1').style.opacity = 1 - prog(t, F[2].start - .15, F[2].start + .15);
+    $('#hook').setAttribute('transform', `translate(270 ${f1(lerp(560, 372, sube))}) scale(${f2(lerp(1, .5, sube))}) translate(-270 -560)`);
+    const m = prog(t, F[2].start + .1, F[2].start + .9);
+    trazo(G.mapaTierra, ease(m)); G.mapaTierra.setAttribute('fill-opacity', prog(t, F[2].start + .6, F[2].start + 1.0));
+    G.mapaIslas.setAttribute('opacity', prog(t, F[2].start + .7, F[2].start + 1.0)); G.mapaCan.setAttribute('opacity', prog(t, F[2].start + .7, F[2].start + 1.0));
+    const p = pop(t, C.cuenca - .1, .2); G.pin.setAttribute('opacity', p.o);
+    G.pinHalo.setAttribute('r', f1(10 + 10 * pulso(t, C.hoz, .9))); G.pinHalo.setAttribute('opacity', f2(.25 * p.o));
+    chip('#chipCiudad', t, C.cuenca); }
+
+  // ---- 2 · la hoz llena de casas; hoy quedan tres ----
+  { const d = ease(prog(t, ES[2].start + .05, ES[2].start + .7));
+    trazo(G.frente, d); G.frente.setAttribute('fill-opacity', prog(t, ES[2].start + .4, ES[2].start + .8));
+    G.frenteVetas.setAttribute('opacity', prog(t, ES[2].start + .6, ES[2].start + .9)); G.frenteRio.setAttribute('opacity', .45 * prog(t, ES[2].start + .6, ES[2].start + .9));
+    const se = prog(t, C.tres - .1, C.tres + .4);
+    G.casas.forEach((c, i) => {
+      const a = prog(t, C.toda + i * .13, C.toda + i * .13 + .22), queda = QUEDAN.includes(i);
+      c.g.setAttribute('opacity', f2(a * (queda ? 1 : 1 - .9 * se)));
+      c.g.setAttribute('transform', `translate(0 ${f1(-16 * (1 - out(a)))})`);
+      c.fantasma.setAttribute('opacity', queda ? 0 : f2(.8 * se));
+      c.luz.setAttribute('opacity', queda ? f2(pulso(t, C.tres + .25, 1.5)) : 0);
+    });
+    chip('#chipTres', t, C.tres + .35); }
+
+  // ---- 3 · el corte: la base en la roca, los balcones sobre el vacío; después, el museo ----
+  { const a = prog(t, ES[3].start, ES[3].start + .5);
+    $('#corte').setAttribute('transform', `translate(270 500) scale(${f2(.92 + .08 * out(a))}) translate(-270 -500)`);
+    G.baseLuz.setAttribute('opacity', f2(pulso(t, C.borde - .3, 1.9)));
+    G.balconLuz.setAttribute('opacity', f2(pulso(t, C.balcones - .15, 2.3)));
+    const fuera = 1 - prog(t, C.nadie, C.nadie + .3);
+    chip('#chipBase', t, C.borde); $('#chipBase').style.opacity *= fuera;
+    chip('#chipBalcon', t, C.balcones); $('#chipBalcon').style.opacity *= fuera;
+    G.vacio.setAttribute('opacity', f2(prog(t, C.vacio - .15, C.vacio + .15) * fuera));
+    chip('#chipEdad', t, C.edad - .1); $('#chipEdad').style.opacity *= 1 - prog(t, C.anyo - .3, C.anyo - .1);
+    G.muebles.forEach((g, i) => g.setAttribute('opacity', f2(1 - prog(t, C.nadie + .5 + i * .2, C.nadie + .8 + i * .2))));
+    G.cuadros.forEach((c, i) => { const p = pop(t, C.museo - .3 + i * .12, .2); c.setAttribute('opacity', f2(p.o)); });
+    chip('#chipMuseo', t, C.anyo);
+    $('#tagEjemplo').textContent = t >= C.museo - .3 ? 'Cuadros de ejemplo' : 'Distribución de ejemplo'; }
+
+  // ---- 4 · la cita ----
+  { chip('#chipBarr', t, C.director + .15);
+    $('#tagBarr').style.opacity = prog(t, C.moma, C.moma + .3);
+    $('#cita').querySelectorAll('span').forEach((s, i) => {
+      const p = pop(t, F[12].palabras[i].t - .05, .18); s.style.opacity = p.o; s.style.transform = `scale(${f2(p.s)})`;
+    });
+    $('#museo').setAttribute('opacity', prog(t, ES[4].start + .1, ES[4].start + .6)); }
+
+  // ---- 5 · la roca termina en una línea; la casa sigue por encima del vacío ----
+  { const d = ease(prog(t, ES[5].start + .05, ES[5].start + .8));
+    trazo(G.finRoca, d); trazo(G.finCasa, d);
+    G.finRoca.setAttribute('fill-opacity', f2(.4 * prog(t, ES[5].start + .5, ES[5].start + .9)));
+    G.finCasa.setAttribute('fill-opacity', prog(t, ES[5].start + .5, ES[5].start + .9));
+    G.finRayas.setAttribute('opacity', prog(t, ES[5].start + .6, ES[5].start + 1.0));
+    const l = ease(prog(t, C.roca - .45, C.roca + .05));
+    if (l < 1) trazo(G.finLinea, l); else { G.finLinea.removeAttribute('pathLength'); G.finLinea.setAttribute('stroke-dasharray', '12 8'); G.finLinea.setAttribute('stroke-dashoffset', 0); }
+    chip('#chipRoca', t, C.roca);
+    const s = out(prog(t, C.sigue - .1, C.sigue + .5));
+    G.finBal.setAttribute('opacity', s > 0 ? 1 : 0);
+    G.finBal.setAttribute('transform', `translate(${X1} 0) scale(${f2(Math.max(.001, s))} 1) translate(${-X1} 0)`);
+    G.finVacio.setAttribute('opacity', prog(t, C.sigue + .3, C.sigue + .7));
+    chip('#chipSigue', t, C.sigue + .1);
+    $('#logo').style.opacity = prog(t, C.logo, C.logo + .4); $('#url').style.opacity = prog(t, C.logo + .2, C.logo + .6); }
+
+  subtitles(t);
+}
+
+async function init(tl) {
+  TL = tl; build();
+  await document.fonts.ready;
+  await Promise.all(Array.from(document.images).map((im) => im.decode().catch(() => {})));
+  render(0);
+  return TL.duracion;
+}
+window.init = init; window.render = render;
+</script>
+</body>
+</html>

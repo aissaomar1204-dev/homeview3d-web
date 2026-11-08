@@ -1,0 +1,19 @@
+{
+  "titulo": "¿Vivirías en una casa colgada sobre el vacío?",
+  "nota": "Serie «Casas imposibles», capítulo 2: Casas Colgadas de Cuenca. Cierre neutro: tras la última frase, el logo en silencio (Álvaro quitó la frase del plano). Cada fragmento es un subtítulo. Fuentes: Turespaña (spain.info): «Toda la fachada de la hoz del Huécar tuvo casas colgadas, pero hoy sólo pueden visitarse tres», museo desde 1966 en un edificio del siglo XV; Acción Cultural Española: el museo abrió el 1 de julio de 1966 y Alfred H. Barr, primer director del MoMA, lo llamó «el pequeño museo más bello del mundo» (título de la exposición de la Fundación Juan March); Hispanopedia y El Debate: el museo está en dos de las tres casas, balcones de madera en voladizo sobre el acantilado, primeros documentos del siglo XIV. En la voz: «mil novecientos sesenta y seis» y «Moma». La casa del corte y los cuadros son de ejemplo.",
+  "fragmentos": [
+    {"n": 1, "escena": 1, "texto": "¿Vivirías en una casa colgada sobre el vacío?", "pausa": 0.5},
+    {"n": 2, "escena": 1, "texto": "En Cuenca, al borde de la hoz del río Huécar, hay casas así.", "pausa": 0.5},
+    {"n": 3, "escena": 2, "texto": "Antes, toda la hoz tenía casas colgadas.", "pausa": 0.3},
+    {"n": 4, "escena": 2, "texto": "Hoy quedan tres.", "pausa": 0.5},
+    {"n": 5, "escena": 3, "texto": "¿Y cómo se sostiene una casa así?", "pausa": 0.5},
+    {"n": 6, "escena": 3, "texto": "Abajo, se apoya en el borde de la roca.", "pausa": 0.2},
+    {"n": 7, "escena": 3, "texto": "Arriba, los balcones de madera salen por encima del vacío.", "pausa": 0.5},
+    {"n": 8, "escena": 3, "texto": "Y llevan ahí desde la Edad Media.", "pausa": 0.5},
+    {"n": 9, "escena": 3, "texto": "Pero en dos de ellas ya no vive nadie:", "pausa": 0.1},
+    {"n": 10, "escena": 3, "texto": "desde 1966, son un museo de arte abstracto.", "pausa": 0.5},
+    {"n": 11, "escena": 4, "texto": "El primer director del MoMA, en Nueva York, lo llamó:", "pausa": 0.1},
+    {"n": 12, "escena": 4, "texto": "«el pequeño museo más bello del mundo».", "pausa": 0.5},
+    {"n": 13, "escena": 5, "texto": "Aquí la casa no termina donde termina la roca: sigue por encima del vacío.", "pausa": 2.0}
+  ]
+}
