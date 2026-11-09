@@ -1,0 +1,134 @@
+HOMEVIEW 3D · ¿VES EL FALLO? · 2 · EL ASEO BAJO LA ESCALERA
+Ficha de publicación
+================================================================
+
+ARCHIVOS
+- vf02-escalera-1080.mp4  → el que se publica (1080x1920, 0:30)
+- vf02-escalera-ligero.mp4 → solo para revisar en el móvil, no publicar
+
+DE QUÉ VA (en una línea)
+Un reto: un plano de ejemplo con un aseo debajo de la escalera. En el plano parece que todo cabe, pero el plano no dice alturas: la puerta está donde la escalera pasa a 1,50, hay que agacharse para entrar y el Código Técnico pide 2 m libres en las puertas. La solución: la puerta donde la escalera ya va alta, el inodoro en la parte baja del aseo y lo más bajo, para un armario que abre a la entrada (se ve en 3D y en una tarjeta «En planta»). En el plano, el fallo hay que buscarlo; en 3D, se ve solo.
+
+A QUIÉN VA
+Público general (quien compra, reforma o mira casas) y, de rebote, promotoras y arquitectos. Segundo capítulo de la serie que mezcla el formato viral con lo que hace HomeView: ver la casa en 3D antes de construirla.
+
+CÓMO ES ESTA PRUEBA
+El vídeo no pide nada (cierre neutro: tras la última frase, el logo en silencio). El caption invita a comentar en qué segundo lo viste. Todo dibujado con código; el plano, el 3D y la persona son de ejemplo y no son de ningún cliente.
+
+
+----------------------------------------------------------------
+1. CAPTION · INSTAGRAM (Reels) y TIKTOK
+----------------------------------------------------------------
+INSTAGRAM (las dos primeras líneas son las que se ven sin pulsar «más»):
+
+En el plano parece que todo cabe. 👀
+¿Ves el fallo? · 2
+
+Un aseo debajo de la escalera, en un plano de ejemplo. El plano no dice alturas: la puerta queda donde la escalera pasa a un metro y medio. En 3D, se ve solo.
+
+💬 Dinos en qué segundo lo viste.
+📤 Mándaselo a quien esté reformando.
+➕ Síguenos: más fallos para buscar.
+
+#planos #arquitectura #reforma #casas #obranueva #veselfallo #escaleras
+
+TIKTOK (más corto):
+
+¿Ves el fallo en este plano? 👀 Pista: mira la escalera. Dinos en qué segundo lo viste. ¿Ves el fallo? · 2
+
+#planos #arquitectura #reforma #obranueva
+
+Notas:
+- La pregunta va solo en el caption (cierre neutro, decidido con Álvaro el 2026-11-03).
+- «Más fallos para buscar» solo si la serie sigue; si no, quitar esa línea.
+
+
+----------------------------------------------------------------
+2. CAPTION · LINKEDIN (subir el vídeo nativo, no enlace)
+----------------------------------------------------------------
+Un aseo bajo la escalera: en planta cabe todo, pero el plano no dice alturas. Si la puerta cae donde la escalera pasa a 1,50, para entrar hay que agacharse, y el Código Técnico pide 2 m libres en las puertas. En 3D se ve antes de construir.
+
+Es el segundo capítulo de «¿Ves el fallo?», una serie de planos de ejemplo con un fallo escondido. En el plano, el fallo hay que buscarlo. En 3D, se ve solo.
+
+#Arquitectura #ObraNueva #Promotoras #Vivienda
+
+Notas LinkedIn:
+- Sin enlaces en el texto. La fuente de la norma, en el primer comentario.
+
+
+----------------------------------------------------------------
+3. COMENTARIO FIJADO (sin pedir nada)
+----------------------------------------------------------------
+Plano de ejemplo, dibujado para el reto: no es de ningún cliente. La norma: Código Técnico de la Edificación, DB SUA, sección SUA 2, apartado 1.1: «En los umbrales de las puertas la altura libre será 2 m, como mínimo».
+https://www.codigotecnico.org/pdf/Documentos/SUA/DcmSUA.pdf
+
+
+----------------------------------------------------------------
+4. VOTACIONES Y ENCUESTAS
+----------------------------------------------------------------
+Ninguna: queremos ver qué sale solo en los comentarios.
+
+Para más adelante (no ahora):
+- Story con ENCUESTA: «¿Lo viste antes de la pista?» → «Sí, a la primera» / «Necesité la pista».
+- Story con caja de preguntas: «¿Qué fallo de plano te has encontrado en tu casa?» (ideas para los siguientes capítulos).
+
+
+----------------------------------------------------------------
+5. CUÁNDO PUBLICAR
+----------------------------------------------------------------
+- De martes a jueves entre 19:00 y 21:00 en Instagram y TikTok; LinkedIn, martes o miércoles, 8:00-9:30.
+- Una semana después del capítulo 1 (vf01, las dos puertas), mismo día y hora; separado al menos dos días de «Casas imposibles».
+
+
+----------------------------------------------------------------
+6. LA PRIMERA HORA
+----------------------------------------------------------------
+- Fijar el comentario (punto 3) en el minuto 1.
+- Contestar a quien diga el segundo en que lo vio; si alguien propone otra solución que funcione (girar la escalera, bajar el suelo del aseo…), darle la razón si tiene sentido.
+- Si alguien pregunta si es un plano real: es de ejemplo, dibujado para el reto.
+- Si alguien pregunta por la altura del inodoro o del lavabo bajo la escalera: no damos cifras, no tenemos una norma comprobada para eso.
+- Apuntar los fallos que cuente la gente: son los siguientes capítulos.
+- NO pedir a conocidos que comenten: falsearía la prueba.
+
+
+----------------------------------------------------------------
+7. PORTADA Y DETALLES
+----------------------------------------------------------------
+- Portada: el segundo 0,9 (la pregunta sobre el plano). No usar fotogramas del 3D: destriparían el reto.
+- Recortar para que en la cuadrícula (4:5) se lea la pregunta entera.
+- Activar subtítulos automáticos.
+- Texto alternativo: «Animación: el plano de ejemplo de una entrada con un salón y una escalera recta pegada a la pared, con un aseo debajo. Una lupa recorre el plano. Los peldaños parpadean y la imagen se acerca al aseo: la puerta está bajo la parte baja de la escalera. La misma pared en 3D: la escalera pasa a 1,50 sobre la puerta y una persona de 1,75 se da con la cabeza y se agacha para entrar. Una línea marca los 2 metros que pide el Código Técnico en las puertas. Después, la puerta se desliza hasta donde la escalera va alta y la persona entra de pie. Abajo aparece el aseo en planta: el inodoro en la parte baja y la puerta, que abre sin tocarlo. En lo más bajo aparece un armario con dos puertas hacia la entrada. Al final, el plano y el 3D, uno al lado del otro.»
+- Música: el vídeo ya lleva base musical. No añadir otra.
+
+
+----------------------------------------------------------------
+8. QUÉ MEDIR (a las 48 horas y a los 7 días)
+----------------------------------------------------------------
+- Comentarios (es lo que busca el reto), guardados y compartidos, alcance a no seguidores, seguidores ganados, retención a los 3 s (objetivo, más del 60 %) y visto completo (objetivo, más del 50 %; dura 30 s) y si se vuelve a ver.
+- Comparar con el capítulo 1 (vf01): si el 2 retiene igual o más, la serie sigue. Y con «Casas imposibles»: cuál gana más seguidores y cuál trae más mensajes de promotoras o arquitectos.
+
+
+----------------------------------------------------------------
+9. ARRANQUES ALTERNATIVOS
+----------------------------------------------------------------
+A (el actual): «¿Ves el fallo en este plano?»
+B: «En este plano cabe todo. ¿O no?»
+C: «Un aseo debajo de la escalera. ¿Dónde está el fallo?»
+
+
+----------------------------------------------------------------
+10. CÓMO SACARLE MÁS
+----------------------------------------------------------------
+- Carrusel: el plano (1.ª imagen, sin pista) → la pista → el aseo con la puerta en rojo → el 3D con la cota de 1,50 → la línea de los 2 m → la solución en 3D con la tarjeta «En planta» (puerta en lo alto, inodoro en lo bajo, armario a la entrada).
+- Clip de 8 s para Stories: la persona que se da con la escalera y se agacha.
+- Siguientes capítulos: ver guiones/ves-el-fallo.md.
+
+
+----------------------------------------------------------------
+11. LO QUE NO SE PUEDE DECIR
+----------------------------------------------------------------
+- Que es el plano de un cliente o un caso real: es de ejemplo.
+- Que es «el fallo más común» o que «el 90 % no lo ve»: no hay dato.
+- Una altura mínima para el inodoro o el lavabo: no hay norma comprobada.
+- Que una puerta así en una casa ya construida es «ilegal» o hay que cambiarla: el Código Técnico se aplica a obra nueva y a las reformas.
+- Ni testimonios, ni cifras de ventas, ni «con nosotros…».

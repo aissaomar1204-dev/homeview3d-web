@@ -1,0 +1,19 @@
+{
+  "titulo": "¿Ves el fallo en este plano?",
+  "nota": "Serie «¿Ves el fallo?», capítulo 2: el aseo bajo la escalera. Plano de ejemplo (no es de ningún cliente): una escalera recta de 16 peldaños (18 cm de tabica, 28 de huella), con 1 m libre delante del primer peldaño, un aseo debajo y la puerta del aseo en la parte baja, donde la escalera pasa a 1,50. El Código Técnico (DB SUA, SUA 2, 1.1.1) pide 2 m libres en los umbrales de las puertas. Arreglo (revisado con Álvaro el 2026-11-09): un tabique separa lo más bajo, que es un armario con dos puertas que abren a la entrada; dentro del aseo, el inodoro en la parte baja contra ese tabique y la puerta donde la escalera va alta (hueco de 2,03; la escalera pasa a 2,26 en su esquina más baja), que abre hacia dentro sin tocar el inodoro ni el lavabo. Se ve en 3D y en una tarjeta «En planta»; la voz no cambia. Cierre neutro: tras la última frase, el logo en silencio; la pregunta va en el caption. En la voz, «tres de» por «3D».",
+  "fragmentos": [
+    {"n": 1, "escena": 1, "texto": "¿Ves el fallo en este plano?", "pausa": 0.5},
+    {"n": 2, "escena": 1, "texto": "Míralo bien.", "pausa": 0.5, "hueco": 1.5},
+    {"n": 3, "escena": 1, "texto": "Una pista: la escalera.", "pausa": 0.5, "hueco": 0.6},
+    {"n": 4, "escena": 1, "texto": "Debajo hay un aseo, con la puerta en la parte más baja.", "pausa": 0.5},
+    {"n": 5, "escena": 2, "texto": "Pero el plano no dice alturas.", "pausa": 0.5},
+    {"n": 6, "escena": 2, "texto": "Encima de la puerta, la escalera va a un metro y medio.", "pausa": 0.3},
+    {"n": 7, "escena": 2, "texto": "Para entrar, hay que agacharse.", "pausa": 0.4},
+    {"n": 8, "escena": 2, "texto": "Y el Código Técnico pide dos metros libres en las puertas.", "pausa": 0.5},
+    {"n": 9, "escena": 2, "texto": "¿La solución?", "pausa": 0.2},
+    {"n": 10, "escena": 2, "texto": "La puerta, donde la escalera ya va alta.", "pausa": 0.2},
+    {"n": 11, "escena": 2, "texto": "Y lo más bajo, para un armario.", "pausa": 0.5},
+    {"n": 12, "escena": 3, "texto": "En el plano, el fallo hay que buscarlo.", "pausa": 0.2},
+    {"n": 13, "escena": 3, "texto": "En 3D, se ve solo.", "pausa": 2.0}
+  ]
+}

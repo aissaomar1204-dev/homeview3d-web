@@ -90,8 +90,8 @@ neutro; el caption pide decir en qué segundo lo viste. Guiones y reglas en `gui
 | Nº | Título | Estado | Duración | Ángulo |
 | --- | --- | --- | --- | --- |
 | vf01 | Las dos puertas | Hecho | 0:23 | La del baño y la del dormitorio abren hacia la misma esquina y chocan; corredera en el muro |
-| vf02 | La barra y la ventana | Idea | | El plano no dice alturas: la barra es más alta que la ventana (falta fuente de la altura de una barra) |
-| vf03 | El baño bajo la escalera | Idea | | El fallo está encima: bajo la escalera no se cabe de pie |
+| vf02 | El aseo bajo la escalera | Hecho | 0:30 | La puerta del aseo va donde la escalera pasa a 1,50; el Código Técnico pide 2 m libres en las puertas. Puerta a la parte alta, inodoro en lo bajo del aseo y armario a la entrada |
+| vf03 | La barra y la ventana | Idea | | El plano no dice alturas: la barra es más alta que la ventana (falta fuente de la altura de una barra) |
 
 ## Qué hay en cada carpeta de vídeo
 

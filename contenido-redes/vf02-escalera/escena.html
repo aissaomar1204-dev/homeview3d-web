@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El aseo bajo la escalera · escena</title>
+<style>
+@font-face { font-family: "Gloock"; src: url("assets/fonts/gloock.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; }
+:root { --sky: #D3E1EE; --ink: #0E1B2B; --ink-3: #4F6175; --accent: #1F5F9E; --stamp: #B3261E; --paper: #fff; --soft: #E4EDF6; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 540px; height: 960px; overflow: hidden; background: var(--sky); }
+#stage {
+  position: relative; width: 540px; height: 960px; overflow: hidden; background: var(--sky);
+  background-image: linear-gradient(rgb(14 27 43 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(14 27 43 / .045) 1px, transparent 1px);
+  background-size: 30px 30px; background-position: 15px 15px;
+  font-family: "Hanken Grotesk", Arial, sans-serif; color: var(--ink);
+}
+.sc { position: absolute; inset: 0; opacity: 0; }
+.abs { position: absolute; display: block; }
+svg.full { position: absolute; inset: 0; width: 540px; height: 960px; overflow: visible; }
+#sub { position: absolute; left: 30px; right: 30px; top: 128px; z-index: 50; text-align: center; font: 700 30px/1.2 "Hanken Grotesk"; color: var(--ink); }
+#sub span { opacity: 0; }
+#sub span.on { opacity: 1; }
+.big { position: absolute; left: 24px; right: 24px; text-align: center; font: 400 50px/1.05 "Gloock", Georgia, serif; color: var(--ink); z-index: 20; }
+.chip { position: absolute; z-index: 30; background: var(--paper); color: var(--ink); white-space: nowrap; font: 700 19px/1 "Hanken Grotesk"; padding: 12px 17px; border-radius: 999px; box-shadow: 0 10px 24px -10px rgb(14 27 43 / .55), 0 0 0 1px rgb(14 27 43 / .08); }
+.chip.ok { background: var(--accent); color: #fff; }
+.chip.mal { color: var(--stamp); }
+.tag { position: absolute; left: 0; right: 0; text-align: center; z-index: 25; font: 600 14px "Hanken Grotesk"; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+#serie { position: absolute; left: 0; right: 0; top: 74px; text-align: center; z-index: 50; font: 700 16px "Hanken Grotesk"; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 · el plano: la pregunta, la lupa, la pista y el aseo bajo la escalera -->
+  <div class="sc" id="s1">
+    <div class="big" id="b1" style="top:112px">¿Ves el fallo en este plano?</div>
+    <svg class="full" viewBox="0 0 540 960"><defs><clipPath id="clipPlano"><rect x="0" y="232" width="540" height="556"/></clipPath></defs>
+      <g clip-path="url(#clipPlano)"><g id="plano"></g></g><g id="lupa"></g></svg>
+    <div class="chip" id="chipCabe" style="left:50%;top:704px;opacity:0">Parece que todo cabe</div>
+    <div class="tag" style="top:800px">Plano de ejemplo</div>
+  </div>
+
+  <!-- 2 · la misma pared en 3D: la escalera pasa por encima de la puerta; la puerta se va a la parte alta -->
+  <div class="sc" id="s2">
+    <svg class="full" viewBox="0 0 540 960"><defs><clipPath id="clipIso"><rect x="0" y="232" width="540" height="556"/></clipPath></defs>
+      <g clip-path="url(#clipIso)"><g id="cam"><g id="iso"></g></g></g>
+      <g id="arreglo" opacity="0"><defs><clipPath id="clipArreglo"><rect x="24" y="630" width="492" height="150" rx="18"/></clipPath></defs>
+        <rect x="24" y="630" width="492" height="150" rx="18" fill="#fff" stroke="#0E1B2B" stroke-opacity=".12"/>
+        <g clip-path="url(#clipArreglo)"><g id="planoArreglo"></g></g>
+        <text x="42" y="766" style="font:700 12px 'Hanken Grotesk';letter-spacing:.1em;fill:#1F5F9E">EN PLANTA</text></g></svg>
+    <div class="chip mal" id="chipNorma" style="left:50%;top:244px;opacity:0">Código Técnico: 2 m libres en las puertas</div>
+    <div class="tag" style="top:800px">Dibujo de ejemplo · persona de 1,75 m</div>
+  </div>
+
+  <!-- 3 · en el plano hay que buscarlo; en 3D se ve solo -->
+  <div class="sc" id="s3">
+    <svg class="full" viewBox="0 0 540 960"><defs>
+      <clipPath id="clipIzq"><rect x="26" y="300" width="232" height="330" rx="18"/></clipPath>
+      <clipPath id="clipDer"><rect x="282" y="300" width="232" height="330" rx="18"/></clipPath></defs>
+      <rect id="cardIzq" x="26" y="300" width="232" height="330" rx="18" fill="#fff" stroke="#0E1B2B" stroke-opacity=".12"/>
+      <rect id="cardDer" x="282" y="300" width="232" height="330" rx="18" fill="#fff" stroke="#0E1B2B" stroke-opacity=".12"/>
+      <g clip-path="url(#clipIzq)"><g id="miniPlano"></g></g>
+      <g clip-path="url(#clipDer)"><g id="miniIsoZoom"><g id="miniIso"></g></g></g>
+      <g id="miniLupa"></g>
+    </svg>
+    <div class="tag" id="tagIzq" style="left:26px;right:auto;width:232px;top:646px">En el plano</div>
+    <div class="tag" id="tagDer" style="left:282px;right:auto;width:232px;top:646px">En 3D</div>
+    <img class="abs" id="logo" src="assets/lockup-horizontal.svg" style="left:120px;top:795px;width:300px;opacity:0">
+    <div class="abs" id="url" style="left:0;right:0;top:876px;text-align:center;font:600 20px 'Hanken Grotesk';color:#4F6175;opacity:0">homeview3d.com</div>
+  </div>
+
+  <div id="serie">¿Ves el fallo? · 2</div>
+  <div id="sub"></div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const out = (x) => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+const mix = (p, q, k) => p.map((v, i) => lerp(v, q[i], k));
+const pop = (t, a, d = .14) => { const p = prog(t, a, a + d); return { o: p, s: .7 + .3 * out(p) + .06 * Math.sin(p * Math.PI) }; };
+const NS = 'http://www.w3.org/2000/svg';
+const INK = '#0E1B2B', INK3 = '#4F6175', ACC = '#1F5F9E', STAMP = '#B3261E', SOFT = '#E4EDF6';
+const PUERTA = '#E2B98A', ARMARIO = '#D7B68C', ROBLE = '#C9A27A', SUELO = '#EADFCB', YESO = '#FBF8F2', LADO = '#E7DFD1', FONDO = '#EEF1F4', DENTRO = '#5E7896', GENTE = '#2E4057';
+const f1 = (v) => (+v).toFixed(1);
+const f2 = (v) => (+v).toFixed(2);
+let TL = null;
+
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
+
+// ---------- la escalera de ejemplo (en cm) ----------
+// recta, pegada al muro norte: 16 tabicas de 18 y 15 huellas de 28 (de s = 0 a 420), forjado de arriba a 288 y techo a 263.
+// La cara de abajo va a 18 cm por debajo de la línea de los peldaños: alto(s) = s·18/28 − 18 (toca el suelo en s = 28).
+// Delante del primer peldaño queda 1 m de suelo libre (LIBRE); la casa acaba en s = 500 (muro este).
+const T = 18, HU = 28, ESP = 18, TECHO = 263, PISO = 288, LIBRE = 100, FIN_CASA = 500;
+const alto = (s) => clamp(s * T / HU - ESP, 0, TECHO);
+const S0 = ESP * HU / T, FIN = (TECHO + ESP) * HU / T, S200 = (200 + ESP) * HU / T;
+// el aseo bajo la escalera y su puerta: mal (en lo bajo) y bien (en lo alto); en el arreglo, tabique en s = 290 y armario delante
+const ASEO = [220, 500], MALA = 226, BUENA = 380, AP = 70, HP = 203, TABIQUE = 290, HOJAS = [[110, 196], [198, 284]];
+
+// ---------- el plano de ejemplo: interior de 600 × 500 cm; x hacia el este desde el muro oeste (x = LIBRE + s), y hacia el sur desde el muro norte ----------
+const KP = .8, PX = 30, PY = 318;                       // 1 cm = 0,8 px; esquina interior noroeste en (30, 318)
+const px = (x) => PX + KP * x, py = (y) => PY + KP * y;
+const L = (pts, z) => pts.map(([x, y], i) => (i ? 'L' : 'M') + f1(px(x)) + ' ' + f1(py(y))).join('') + (z ? 'Z' : '');
+const arcoD = (cx, cy, x0, y0, x1, y1, giro) => { const r = f1(Math.hypot(x0 - cx, y0 - cy) * KP); return `M${f1(px(x0))} ${f1(py(y0))}A${r} ${r} 0 0 ${giro} ${f1(px(x1))} ${f1(py(y1))}`; };
+const ZX = px(460), ZY = py(95);                        // el centro del zoom al aseo
+function planoEn(g, id, modo = 'mal') {
+  const P = {}, bien = modo === 'bien';
+  const txt = (x, y, s, st, padre) => { const t = el('text', { x: f1(px(x)), y: f1(py(y)), 'text-anchor': 'middle', style: st || "font:700 12px 'Hanken Grotesk';letter-spacing:.08em;fill:#4F6175" }, padre || g); t.textContent = s; return t; };
+  const linea = (pts, w, padre) => el('path', { d: L(pts), stroke: INK, 'stroke-width': w, fill: 'none', 'stroke-linecap': 'square' }, padre || g);
+  const fino = { fill: '#fff', stroke: INK3, 'stroke-width': 1.4, 'stroke-linejoin': 'round' };
+  // alfombra y muebles del salón (debajo de todo)
+  el('path', { d: L([[360, 250], [540, 250], [540, 370], [360, 370]], 1), fill: SOFT }, g);
+  el('path', Object.assign({ d: L([[350, 435], [560, 435], [560, 495], [350, 495]], 1) + L([[350, 482], [560, 482]]) + L([[364, 435], [364, 495]]) + L([[546, 435], [546, 495]]) }, fino), g);
+  el('path', Object.assign({ d: L([[405, 285], [495, 285], [495, 335], [405, 335]], 1) }, fino), g);
+  el('path', Object.assign({ d: L([[262, 280], [322, 280], [322, 340], [262, 340]], 1) + L([[274, 280], [274, 340]]) }, fino), g);
+  el('path', Object.assign({ d: L([[0, 200], [25, 200], [25, 310], [0, 310]], 1) }, fino), g);
+  // muros exteriores, ventana y puerta de entrada
+  el('path', { d: L([[-7.5, 230], [-7.5, -7.5], [607.5, -7.5], [607.5, 230]]) + L([[607.5, 350], [607.5, 507.5], [140, 507.5]]) + L([[50, 507.5], [-7.5, 507.5], [-7.5, 230]]),
+    stroke: INK, 'stroke-width': 12, fill: 'none', 'stroke-linecap': 'square' }, g);
+  el('path', { d: L([[604, 230], [604, 350]]) + L([[611, 230], [611, 350]]), stroke: ACC, 'stroke-width': 2.2 }, g);
+  el('path', { d: L([[50, 500], [50, 410]]), stroke: INK, 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
+  el('path', { d: arcoD(50, 500, 140, 500, 50, 410, 0), fill: 'none', stroke: INK3, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }, g);
+  // el armario del arreglo (debajo de la escalera)
+  if (bien) {
+    P.armario = el('g', { opacity: 0 }, g);
+    el('path', { d: L([[128, 0], [386, 0], [386, 100], [128, 100]], 1), fill: ARMARIO, 'fill-opacity': .45 }, P.armario);
+  }
+  // la escalera: lo de antes del corte, en línea seguida; lo de después (por encima del corte), en discontinua
+  const defs = el('defs', {}, g), corte = [[288, 0], [276, 45], [263, 53], [270, 58], [258, 100]];
+  el('path', { d: L([[-30, -60], [292, -60], ...corte, [258, 115], [-30, 115]], 1) }, el('clipPath', { id: id + 'a' }, defs));
+  el('path', { d: L([[292, -60], [660, -60], [660, 115], [258, 115], ...corte.slice().reverse()], 1) }, el('clipPath', { id: id + 'b' }, defs));
+  let lineas = L([[100, 0], [520, 0], [520, 100], [100, 100]], 1);
+  for (let k = 1; k < 15; k++) lineas += L([[100 + k * HU, 0], [100 + k * HU, 100]]);
+  P.peldA = el('path', { d: lineas, fill: 'none', stroke: INK, 'stroke-width': 1.6, 'clip-path': `url(#${id}a)` }, g);
+  P.peldB = el('path', { d: lineas, fill: 'none', stroke: INK3, 'stroke-width': 1.2, 'stroke-dasharray': '5 4', 'clip-path': `url(#${id}b)` }, g);
+  el('path', { d: L([[292, -8], ...corte, [254, 108]]), fill: 'none', stroke: INK, 'stroke-width': 1.4 }, g);
+  for (let k = 0; k < 15; k++) txt(100 + k * HU + 14, 30, k + 1, `font:600 9px 'Hanken Grotesk';fill:${k < 6 ? '#4F6175' : '#8A99A8'}`);
+  el('path', { d: L([[110, 77], [246, 77]]) + L([[237, 70], [248, 77], [237, 84]]), fill: 'none', stroke: INK3, 'stroke-width': 1.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  txt(160, 94, 'SUBE', "font:700 9px 'Hanken Grotesk';letter-spacing:.08em;fill:#4F6175");
+  // la escalera por encima del aseo (se marca en el zoom)
+  P.sobre = el('path', { d: L([[320, 0], [520, 0], [520, 100], [320, 100]], 1), fill: ACC, 'fill-opacity': .1, stroke: ACC, 'stroke-width': 2.2, 'stroke-dasharray': '7 5', opacity: 0 }, g);
+  // el lavabo, en el muro norte (igual en los dos)
+  el('path', Object.assign({ d: L([[470, 0], [515, 0], [515, 35], [470, 35]], 1) }, fino), g);
+  el('ellipse', { cx: f1(px(492.5)), cy: f1(py(17)), rx: f1(15 * KP), ry: f1(10 * KP), fill: 'none', stroke: INK3, 'stroke-width': 1.3 }, g);
+  const inodoro = (x0, dir, color) => {   // cisterna contra la pared en x0; la taza hacia dir (+1 este, −1 oeste)
+    const xc = x0 + 16 * dir, xp = x0 + 61 * dir, q = (x, y) => `${f1(px(x))} ${f1(py(y))}`;
+    return el('path', { d: L([[x0, 31], [xc, 31], [xc, 69], [x0, 69]], 1) + `M${q(xc, 37)}Q${q(xp - 4 * dir, 35)} ${q(xp, 50)}Q${q(xp - 4 * dir, 65)} ${q(xc, 63)}Z`,
+      fill: '#fff', stroke: color || INK3, 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, g);
+  };
+  if (!bien) {
+    // como está dibujado: el aseo ocupa de s = 220 al muro este; la puerta en lo bajo (abre hacia fuera) y el inodoro al fondo
+    linea([[320, 0], [320, 100], [326, 100]], 6.4); linea([[128, 100], [320, 100]], 6.4); linea([[396, 100], [600, 100]], 6.4);
+    inodoro(600, -1);
+    P.arco = el('path', { d: arcoD(326, 100, 396, 100, 326, 170, 1), fill: 'none', stroke: INK3, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }, g);
+    P.hoja = el('path', { d: L([[326, 100], [326, 170]]), stroke: INK, 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
+    txt(420, 72, 'ASEO');
+  } else {
+    // el arreglo: tabique en s = 290; el inodoro contra él (en lo bajo); la puerta en lo alto, abre hacia dentro sin tocar nada
+    linea([[390, 0], [390, 100]], 6.4); linea([[384, 100], [480, 100]], 6.4); linea([[550, 100], [600, 100]], 6.4);
+    P.cerrado = linea([[128, 100], [384, 100]], 6.4);
+    linea([[128, 100], [210, 100]], 6.4, P.armario);
+    for (const [a, b] of HOJAS) el('path', { d: L([[100 + a + 1, 97], [100 + b - 1, 97], [100 + b - 1, 101], [100 + a + 1, 101]], 1), fill: ARMARIO, stroke: INK, 'stroke-width': 1.2 }, P.armario);
+    el('rect', { x: f1(px(150)), y: f1(py(48)), width: f1(86 * KP), height: f1(24 * KP), rx: 5, fill: '#fff', 'fill-opacity': .92 }, P.armario);
+    txt(193, 65, 'ARMARIO', "font:700 10px 'Hanken Grotesk';letter-spacing:.08em;fill:#7A5A35", P.armario);
+    P.inodoro = inodoro(394, 1, ACC);
+    P.arco = el('path', { d: arcoD(550, 100, 480, 100, 550, 30, 1), fill: 'none', stroke: ACC, 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }, g);
+    P.hoja = el('path', { d: L([[550, 100], [550, 30]]), stroke: ACC, 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
+    txt(518, 91, 'ASEO');
+  }
+  P.rotulos = [txt(460, 228, 'SALÓN'), txt(170, 300, 'ENTRADA')];
+  return P;
+}
+
+// ---------- la misma pared en 3D (vista desde el recibidor): a = s (hacia el este), b hacia el norte (0 = cara sur), z arriba ----------
+function mkObl(ox, oy, s) { const P = (a, b, z) => [ox + (a * .99 - b * .30) * s, oy - (a * .14 + b * .40 + z) * s]; P.s = s; return P; }
+function huecoEn(aL) {
+  const aR = aL + AP, pts = [[aL, 0, 0], [aR, 0, 0], [aR, 0, Math.min(HP, alto(aR))]];
+  if (alto(aL) < HP && alto(aR) > HP) pts.push([S200 + (HP - 200) * HU / T, 0, HP]);
+  pts.push([aL, 0, Math.min(HP, alto(aL))]);
+  return pts;
+}
+function isoEn(g, P) {
+  const pt = (a, b, z) => P(a, b, z).map(f1).join(' ');
+  const poly = (pts) => 'M' + pts.map(([a, b, z]) => pt(a, b, z)).join('L') + 'Z';
+  const E = { P, poly, pt };
+  // fondo (muro norte) y suelo
+  el('path', { d: poly([[-LIBRE, 100, 0], [FIN_CASA, 100, 0], [FIN_CASA, 100, 330], [-LIBRE, 100, 330]]), fill: FONDO, stroke: INK, 'stroke-width': 1.6 }, g);
+  el('path', { d: poly([[-LIBRE, -70, 0], [-LIBRE, 100, 0], [-LIBRE, 100, 330], [-LIBRE, -70, 330]]), fill: '#E3E9EF', stroke: INK, 'stroke-width': 1.6 }, g);
+  el('path', { d: poly([[-LIBRE, -70, 0], [FIN_CASA, -70, 0], [FIN_CASA, 100, 0], [-LIBRE, 100, 0]]), fill: SUELO, stroke: INK, 'stroke-width': 1.6 }, g);
+  let d = ''; for (let a = -LIBRE + 15; a < FIN_CASA; a += 20) d += 'M' + pt(a, -70, 0) + 'L' + pt(a, 100, 0);
+  el('path', { d, stroke: '#D6C6AA', 'stroke-width': 1 }, g);
+  // rellano de arriba, tabicas y huellas
+  el('path', { d: poly([[420, 0, PISO], [FIN_CASA, 0, PISO], [FIN_CASA, 100, PISO], [420, 100, PISO]]), fill: SUELO, stroke: INK, 'stroke-width': 1.4 }, g);
+  for (let k = 15; k >= 0; k--) {
+    const a = k * HU;
+    el('path', { d: poly([[a, 0, k * T], [a, 100, k * T], [a, 100, (k + 1) * T], [a, 0, (k + 1) * T]]), fill: '#F7F2EA', stroke: INK, 'stroke-width': 1.1 }, g);
+    if (k < 15) el('path', { d: poly([[a, 0, (k + 1) * T], [a + HU, 0, (k + 1) * T], [a + HU, 100, (k + 1) * T], [a, 100, (k + 1) * T]]), fill: ROBLE, stroke: INK, 'stroke-width': 1.1 }, g);
+  }
+  // barandilla de vidrio por el lado abierto
+  el('path', { d: poly([[0, 3, -10], [420, 3, 260], [FIN_CASA, 3, 260], [FIN_CASA, 3, 383], [420, 3, 383], [0, 3, 113]]), fill: '#BFD7EA', 'fill-opacity': .2 }, g);
+  el('path', { d: 'M' + pt(FIN_CASA, 3, 288) + 'L' + pt(FIN_CASA, 3, 383), stroke: ACC, 'stroke-opacity': .5, 'stroke-width': 1.2 }, g);
+  el('path', { d: 'M' + pt(0, 3, 113) + 'L' + pt(420, 3, 383) + 'L' + pt(FIN_CASA, 3, 383), fill: 'none', stroke: INK3, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  // el lado de la escalera (b = 0): peldaños por arriba y la cara de abajo
+  const lado = [[0, 0, 0]];
+  for (let k = 0; k < 15; k++) lado.push([k * HU, 0, (k + 1) * T], [(k + 1) * HU, 0, (k + 1) * T]);
+  lado.push([420, 0, PISO], [FIN_CASA, 0, PISO], [FIN_CASA, 0, TECHO], [FIN, 0, TECHO], [S0, 0, 0]);
+  el('path', { d: poly(lado), fill: LADO, stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+  // la pared de debajo, con el hueco de la puerta (se mueve) y lo de dentro, oscuro
+  E.dentro = el('path', { fill: DENTRO }, g);
+  E.muro = el('path', { fill: YESO, 'fill-rule': 'evenodd', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+  el('path', { d: 'M' + pt(S0, 0, 0) + 'L' + pt(FIN, 0, TECHO), stroke: INK, 'stroke-width': 2.6, 'stroke-linecap': 'round' }, g);
+  E.marco = el('path', { fill: 'none', stroke: PUERTA, 'stroke-width': 5, 'stroke-linejoin': 'round' }, g);
+  E.rotulo = el('text', { 'text-anchor': 'middle', style: "font:700 12px 'Hanken Grotesk';letter-spacing:.08em;fill:#fff" }, g); E.rotulo.textContent = 'ASEO';
+  // el armario de la parte baja (solución)
+  E.armario = el('g', { opacity: 0 }, g);
+  for (const [a0, a1] of HOJAS) el('path', { d: poly([[a0, -1, 3], [a1, -1, 3], [a1, -1, alto(a1) - 6], [a0, -1, alto(a0) - 6]]), fill: ARMARIO, stroke: INK, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, E.armario);
+  for (const a of [HOJAS[0][1] - 9, HOJAS[1][0] + 9]) { const [x, y] = P(a, -2, 45); el('circle', { cx: f1(x), cy: f1(y), r: 3, fill: INK }, E.armario); }
+  { const [x, y] = P(244, -2, 22); const tx = el('text', { x: f1(x), y: f1(y), 'text-anchor': 'middle', style: "font:700 11px 'Hanken Grotesk';letter-spacing:.08em;fill:#4F6175" }, E.armario); tx.textContent = 'ARMARIO'; }
+  // la puerta de 2 m que no cabe (en rojo) y la línea de los 2 m
+  E.rojo = el('g', { opacity: 0 }, g);
+  el('path', { d: poly([[MALA, -1, alto(MALA)], [MALA + AP, -1, alto(MALA + AP)], [MALA + AP, -1, 200], [MALA, -1, 200]]), fill: STAMP, 'fill-opacity': .28 }, E.rojo);
+  el('path', { d: poly([[MALA, -1, 0], [MALA + AP, -1, 0], [MALA + AP, -1, 200], [MALA, -1, 200]]), fill: 'none', stroke: STAMP, 'stroke-width': 2.4, 'stroke-dasharray': '7 5' }, E.rojo);
+  E.lineaR = el('path', { fill: 'none', stroke: STAMP, 'stroke-width': 3, 'stroke-dasharray': '9 6' }, g);
+  E.lineaA = el('path', { fill: 'none', stroke: ACC, 'stroke-width': 3, 'stroke-dasharray': '9 6' }, g);
+  E.lineaTx = el('text', { style: "font:700 15px 'Hanken Grotesk';fill:#1F5F9E", opacity: 0 }, g); E.lineaTx.textContent = '2,00 m';
+  // las cotas y la persona
+  E.cotaMal = cotaEn(g, STAMP); E.cotaBien = cotaEn(g, ACC);
+  E.gente = personaEn(g);
+  E.golpe = el('g', { opacity: 0 }, g);
+  let st = ''; for (let i = 0; i < 16; i++) { const r = i % 2 ? 11 : 26, an = i * Math.PI / 8; st += `${i ? 'L' : 'M'}${f1(Math.cos(an) * r)} ${f1(Math.sin(an) * r)}`; }
+  E.golpeEstrella = el('path', { d: st + 'Z', fill: STAMP, stroke: INK, 'stroke-width': 2 }, E.golpe);
+  return E;
+}
+function puertaEn(E, aL) {
+  const h = huecoEn(aL), muro = [[S0, 0, 0], [ASEO[1], 0, 0], [ASEO[1], 0, TECHO], [FIN, 0, TECHO]];
+  E.dentro.setAttribute('d', E.poly(h));
+  E.muro.setAttribute('d', E.poly(muro) + E.poly(h));
+  E.marco.setAttribute('d', 'M' + h.slice(1).concat([h[0]]).map(([a, b, z]) => E.pt(a, -1, z)).join('L'));
+  const [x, y] = E.P(aL + AP / 2, 0, 30); E.rotulo.setAttribute('x', f1(x)); E.rotulo.setAttribute('y', f1(y));
+}
+function linea200(E, k) {
+  const a0 = 150, a1 = lerp(a0, 470, k), r = Math.min(a1, S200);
+  E.lineaR.setAttribute('d', k > 0 ? 'M' + E.pt(a0, -1, 200) + 'L' + E.pt(r, -1, 200) : '');
+  E.lineaA.setAttribute('d', a1 > S200 ? 'M' + E.pt(S200, -1, 200) + 'L' + E.pt(a1, -1, 200) : '');
+  const [x, y] = E.P(472, -1, 200); E.lineaTx.setAttribute('x', f1(x - 58)); E.lineaTx.setAttribute('y', f1(y - 12));
+  E.lineaTx.setAttribute('opacity', f2(prog(k, .9, 1)));
+}
+function cotaEn(g, color) {
+  const c = el('g', { opacity: 0 }, g);
+  const l = el('path', { stroke: color, 'stroke-width': 2.6, fill: 'none', 'stroke-linecap': 'round' }, c);
+  const r = el('rect', { rx: 11, ry: 11, width: 60, height: 26, fill: color }, c);
+  const tx = el('text', { 'text-anchor': 'middle', style: "font:700 16px 'Hanken Grotesk';fill:#fff" }, c);
+  return { c, l, r, tx };
+}
+function cota(E, Q, a, z1, txt, k, op, lado = -1) {
+  const [x0, y0] = E.P(a, -2, 0), [x1, y1] = E.P(a, -2, z1 * k);
+  Q.l.setAttribute('d', `M${f1(x0 - 7)} ${f1(y0)}H${f1(x0 + 7)}M${f1(x0)} ${f1(y0)}L${f1(x1)} ${f1(y1)}` + (k > .02 ? `M${f1(x1 - 7)} ${f1(y1)}H${f1(x1 + 7)}` : ''));
+  const [xm, ym] = E.P(a, -2, z1 * .6), cx = xm + lado * 40;
+  Q.r.setAttribute('x', f1(cx - 30)); Q.r.setAttribute('y', f1(ym - 13));
+  Q.tx.setAttribute('x', f1(cx)); Q.tx.setAttribute('y', f1(ym + 6)); Q.tx.textContent = txt;
+  const lb = prog(k, .85, 1); Q.r.setAttribute('opacity', f2(lb)); Q.tx.setAttribute('opacity', f2(lb));
+  Q.c.setAttribute('opacity', f2(op));
+}
+// persona de 1,75 de espaldas, en un plano paralelo a la pared; c = cuánto se agacha (0 de pie, 1 agachada)
+function personaEn(g) {
+  const p = el('g', { opacity: 0 }, g), att = (w) => ({ fill: 'none', stroke: GENTE, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  return { p, piernas: el('path', att(12), p), brazos: el('path', att(8), p), tronco: el('path', att(26), p), cabeza: el('circle', { r: 12, fill: GENTE }, p) };
+}
+function persona(E, a, b, c, op) {
+  const Q = E.gente, s = E.P.s, [x, y] = E.P(a, b, 0);
+  Q.p.setAttribute('transform', `matrix(${f2(.99 * s)} ${f2(-.14 * s)} 0 ${f2(-s)} ${f1(x)} ${f1(y)})`);
+  const cad = 92 - 32 * c, hom = cad + 54 * (1 - .42 * c), rod = 4 + 8 * c;
+  Q.piernas.setAttribute('d', `M-9 3L${f1(-9 - rod)} ${f1(cad / 2)}L-6 ${f1(cad)}M9 3L${f1(9 + rod)} ${f1(cad / 2)}L6 ${f1(cad)}`);
+  Q.tronco.setAttribute('d', `M0 ${f1(cad + 6)}L0 ${f1(hom - 8)}`);
+  Q.brazos.setAttribute('d', `M-15 ${f1(hom - 6)}L-21 ${f1(hom - 30 + 6 * c)}L-18 ${f1(cad + 2)}M15 ${f1(hom - 6)}L21 ${f1(hom - 30 + 6 * c)}L18 ${f1(cad + 2)}`);
+  Q.cabeza.setAttribute('cx', 0); Q.cabeza.setAttribute('cy', f1(hom + 17));
+  Q.p.setAttribute('opacity', f2(op));
+}
+
+let G = {};
+const BASE = mkObl(118, 676, .78);
+function build() {
+  G.plano = planoEn($('#plano'), 'p');
+  const lu = $('#lupa');
+  G.lupa = el('g', { opacity: 0 }, lu);
+  el('path', { d: 'M34 34L74 74', stroke: INK, 'stroke-width': 12, 'stroke-linecap': 'round' }, G.lupa);
+  el('circle', { r: 50, fill: '#fff', 'fill-opacity': .22, stroke: INK, 'stroke-width': 6 }, G.lupa);
+  el('path', { d: 'M-30 -18Q-24 -32 -10 -36', stroke: '#fff', 'stroke-width': 5, 'stroke-linecap': 'round', fill: 'none', opacity: .8 }, G.lupa);
+  G.iso = isoEn($('#iso'), BASE);
+  G.focoPuerta = BASE(255, -10, 105); G.focoAseo = BASE(330, 0, 135); G.focoSol = BASE(250, 0, 150);
+  // la tarjeta del arreglo, en planta
+  G.arreglo = planoEn($('#planoArreglo'), 'i', 'bien');
+  $('#planoArreglo').setAttribute('transform', `translate(270 705) scale(1.05) translate(${f1(-px(347))} ${f1(-py(58))})`);
+  // 3 · los dos, uno al lado del otro
+  const mp = $('#miniPlano');
+  const mpP = planoEn(mp, 'm');
+  mpP.sobre.setAttribute('opacity', 1); mpP.hoja.setAttribute('stroke', STAMP); mpP.arco.setAttribute('stroke', STAMP); mpP.arco.setAttribute('stroke-dasharray', 'none');
+  mp.setAttribute('transform', `translate(142 465) scale(.9) translate(${f1(-px(455))} ${f1(-py(110))})`);
+  G.mini = isoEn($('#miniIso'), BASE);
+  puertaEn(G.mini, MALA);
+  cota(G.mini, G.mini.cotaMal, MALA + AP / 2, alto(MALA + AP / 2), '1,50', 1, 1, 0);
+  persona(G.mini, 175, -40, 0, 1);
+  const [mx, my] = G.focoPuerta;
+  $('#miniIso').setAttribute('transform', `translate(398 470) scale(.95) translate(${f1(-mx)} ${f1(-my)})`);
+  G.miniLupa = el('g', {}, $('#miniLupa'));
+  el('path', { d: 'M17 17L37 37', stroke: INK, 'stroke-width': 7, 'stroke-linecap': 'round' }, G.miniLupa);
+  el('circle', { r: 25, fill: '#fff', 'fill-opacity': .25, stroke: INK, 'stroke-width': 4 }, G.miniLupa);
+}
+
+let lastSub = -1;
+function subtitles(t) {
+  const s = $('#sub');
+  const f = TL.fragmentos.find((x) => t >= x.start - .05 && t < x.end + Math.max(.15, Math.min(.45, x.pausa * .35)));
+  let desde = 0, hasta = f ? f.palabras.length : 0;
+  if (f && f.texto.length > 58) {
+    const j = f.palabras.findIndex((w, i) => i < f.palabras.length - 1 && w.w.endsWith(':'));
+    if (j >= 0) { if (t >= f.palabras[j + 1].t - .05) desde = j + 1; else hasta = j + 1; }
+  }
+  const id = f && !f.ocultar ? f.n * 100 + desde : -1;
+  if (id !== lastSub) { s.innerHTML = id === -1 ? '' : f.palabras.slice(desde, hasta).map((w) => `<span>${w.w}</span>`).join(' '); lastSub = id; }
+  if (id !== -1) s.querySelectorAll('span').forEach((x, i) => x.classList.toggle('on', t >= f.palabras[desde + i].t));
+}
+
+const chip = (s, t, a, centrado = true) => { const p = pop(t, a, .2); $(s).style.opacity = p.o; $(s).style.transform = `${centrado ? 'translateX(-50%) ' : ''}scale(${p.s})`; return p.o; };
+
+// recorrido de la lupa: pasa por todo el plano y no se para en el aseo
+const RUTA = [[120, 640], [430, 640], [450, 520], [160, 520], [110, 352], [430, 352]];
+function enRuta(k) {
+  const n = RUTA.length - 1, x = clamp(k) * n, i = Math.min(n - 1, Math.floor(x)), u = ease(x - i);
+  return [lerp(RUTA[i][0], RUTA[i + 1][0], u), lerp(RUTA[i][1], RUTA[i + 1][1], u)];
+}
+
+function render(t) {
+  const C = TL.cues, E = TL.escenas, ES = {}; E.forEach((e) => ES[e.n] = e);
+  E.forEach((e, i) => {
+    const s = $('#s' + e.n); if (!s) return;
+    const inn = i === 0 ? 1 : prog(t, e.start, e.start + .12);
+    const outp = i === E.length - 1 ? 0 : prog(t, e.end, e.end + .12);
+    s.style.opacity = inn * (1 - outp);
+  });
+  const F = {}; TL.fragmentos.forEach((f) => F[f.n] = f);
+
+  // ---- 1 · el plano, la lupa, la pista y el aseo ----
+  { $('#plano').setAttribute('opacity', prog(t, .1, .9));
+    $('#b1').style.opacity = 1 - prog(t, F[2].start - .25, F[2].start + .05);
+    const finLupa = C.pista + .1, l = prog(t, C.lupa, finLupa);
+    const [lx, ly] = enRuta(l);
+    G.lupa.setAttribute('transform', `translate(${f1(lx)} ${f1(ly)})`);
+    G.lupa.setAttribute('opacity', f2(prog(t, C.lupa - .1, C.lupa + .15) * (1 - prog(t, finLupa, finLupa + .25))));
+    const pp = t < C.zoom ? Math.abs(Math.sin(Math.PI * 2 * prog(t, C.escalera - .05, C.escalera + 1.0))) : 0;
+    G.plano.peldA.setAttribute('stroke', pp > .05 ? ACC : INK); G.plano.peldA.setAttribute('stroke-width', f1(1.8 + 2.2 * pp));
+    G.plano.peldB.setAttribute('stroke', pp > .05 ? ACC : INK3); G.plano.peldB.setAttribute('stroke-width', f1(1.4 + 2.2 * pp));
+    G.plano.sobre.setAttribute('opacity', f2(prog(t, C.zoom + .35, C.zoom + .7)));
+    const rojo = prog(t, C.puerta, C.puerta + .3);
+    G.plano.hoja.setAttribute('stroke', rojo > 0 ? STAMP : INK);
+    G.plano.arco.setAttribute('stroke', rojo > 0 ? STAMP : INK3);
+    G.plano.arco.setAttribute('stroke-width', f1(1.6 + 1.6 * rojo));
+    G.plano.arco.setAttribute('stroke-dasharray', rojo > 0 ? 'none' : '5 4');
+    const z = ease(prog(t, C.zoom - .1, C.zoom + .5)), k = lerp(1, 1.8, z);
+    $('#plano').setAttribute('transform', `translate(270 ${f1(lerp(510, 480, z))}) scale(${f2(k)}) translate(${f1(-lerp(270, ZX, z))} ${f1(-lerp(522, ZY, z))})`);
+    G.plano.rotulos.forEach((r) => r.setAttribute('opacity', f2(1 - z)));
+    chip('#chipCabe', t, C.puerta + .6); }
+
+  // ---- 2 · en 3D: la escalera pasa por encima de la puerta; la puerta se va a la parte alta ----
+  { const a = prog(t, ES[2].start, ES[2].start + .5), Q = G.iso;
+    const Z0 = [270, 520, 1], ZP = [...G.focoPuerta, 1.85], ZA = [...G.focoAseo, 1.42], ZS = [G.focoSol[0], G.focoSol[1] + 118 / 1.2, 1.2];
+    const vater = C.vater ?? (C.alta + .25);
+    const cam = mix(mix(mix(Z0, ZP, ease(prog(t, C.cota - .35, C.cota + .35))), ZA, ease(prog(t, C.linea - .55, C.linea + .15))), ZS, ease(prog(t, vater - .45, vater + .35)));
+    const sacude = t > C.golpe && t < C.golpe + .3 ? 3 * Math.sin((t - C.golpe) * 70) * (1 - (t - C.golpe) / .3) : 0;
+    $('#cam').setAttribute('transform', `translate(${f1(270 + sacude)} 520) scale(${f2(cam[2] * (.94 + .06 * out(a)))}) translate(${f1(-cam[0])} ${f1(-cam[1])})`);
+    // la puerta: abajo hasta la solución; luego se desliza hasta la parte alta
+    const mv = ease(prog(t, C.mueve, C.alta - .1));
+    puertaEn(Q, lerp(MALA, BUENA, mv));
+    // cota de 1,50 en el eje de la puerta mala
+    const kc = ease(prog(t, C.cota, C.medio + .1)), fueraMal = 1 - prog(t, C.solucion - .1, C.solucion + .3);
+    cota(Q, Q.cotaMal, MALA + AP / 2, alto(MALA + AP / 2), '1,50', kc, prog(t, C.cota - .1, C.cota) * fueraMal * (1 - .65 * prog(t, C.entra - .2, C.entra + .1)), 0);
+    // la persona: espera a la izquierda, se acerca, se da con la escalera, se agacha y entra
+    let pa = 190, pb = -40, pc = 0, po = prog(t, C.cota - .3, C.cota + .1);
+    const acerca = ease(prog(t, C.entra - .25, C.golpe));
+    pa = lerp(190, MALA + AP / 2, acerca); pb = lerp(-40, -6, acerca);
+    if (t > C.golpe) pb = lerp(-6, -18, ease(prog(t, C.golpe, C.golpe + .25)));
+    pc = ease(prog(t, C.agacha - .3, C.agacha + .2));
+    const entra = ease(prog(t, C.agacha + .25, C.agacha + .95));
+    if (entra > 0) pb = lerp(-18, 30, entra);
+    po *= 1 - prog(pb, -6, 14) * (entra > 0 ? 1 : 0);
+    // en la solución: de pie, por la puerta nueva
+    if (t > C.solucion) {
+      const sale = prog(t, C.alta + .05, C.alta + .3), dentro = ease(prog(t, C.alta + .35, C.alta + 1.05));
+      pa = BUENA + AP / 2; pc = 0; pb = lerp(-40, 30, dentro);
+      po = sale * (1 - prog(pb, -6, 14));
+    }
+    persona(Q, pa, pb, pc, po);
+    const gp = pop(t, C.golpe, .12), gf = 1 - prog(t, C.golpe + .55, C.golpe + .8);
+    Q.golpe.setAttribute('opacity', f2(gp.o * gf));
+    const [gx, gy] = Q.P(MALA + AP / 2, -4, 168);
+    Q.golpeEstrella.setAttribute('transform', `translate(${f1(gx)} ${f1(gy)}) scale(${f2(gp.s * 1.1)})`);
+    // la norma: la línea de 2 m y la puerta de 2 m que no cabe
+    linea200(Q, ease(prog(t, C.linea, C.dos + .35)));
+    Q.rojo.setAttribute('opacity', f2(prog(t, C.dos + .1, C.dos + .4) * fueraMal));
+    chip('#chipNorma', t, C.dos + .25);
+    $('#chipNorma').style.opacity = +$('#chipNorma').style.opacity * (1 - prog(t, C.solucion - .1, C.solucion + .2));
+    // la puerta buena: cota de 2,03 y el armario en lo más bajo
+    cota(Q, Q.cotaBien, BUENA + AP / 2, HP, '2,03', ease(prog(t, C.alta - .1, C.alta + .35)), prog(t, C.alta - .15, C.alta), 0);
+    const arm = prog(t, C.armario - .1, C.armario + .25);
+    Q.armario.setAttribute('opacity', f2(arm));
+    // en planta: la puerta en lo alto, el inodoro en lo bajo y el armario delante de todo lo más bajo
+    const ins = ease(prog(t, vater - .35, vater + .15)), A = G.arreglo;
+    $('#arreglo').setAttribute('opacity', f2(ins)); $('#arreglo').setAttribute('transform', `translate(0 ${f1(40 * (1 - ins))})`);
+    A.inodoro.setAttribute('stroke-width', f1(1.4 + 1.6 * Math.sin(Math.PI * prog(t, vater + .1, vater + 1.1))));
+    A.armario.setAttribute('opacity', f2(arm)); A.cerrado.setAttribute('opacity', f2(1 - arm)); }
+
+  // ---- 3 · plano y 3D, uno al lado del otro ----
+  { const izq = prog(t, ES[3].start, ES[3].start + .3), der = pop(t, C.tresd - .05, .2);
+    ['#cardIzq', '#miniPlano', '#tagIzq'].forEach((s) => { $(s).style.opacity = izq; });
+    $('#cardDer').style.opacity = der.o; $('#miniIsoZoom').style.opacity = der.o; $('#tagDer').style.opacity = der.o;
+    $('#miniIsoZoom').setAttribute('transform', `translate(398 465) scale(${f2(der.s)}) translate(-398 -465)`);
+    const w = t - ES[3].start;
+    G.miniLupa.setAttribute('transform', `translate(${f1(150 + 50 * Math.sin(w * 2.4))} ${f1(470 + 40 * Math.sin(w * 1.7 + 1))})`);
+    G.miniLupa.setAttribute('opacity', izq);
+    $('#logo').style.opacity = prog(t, C.logo, C.logo + .4); $('#url').style.opacity = prog(t, C.logo + .2, C.logo + .6); }
+
+  subtitles(t);
+}
+
+async function init(tl) {
+  TL = tl; build();
+  await document.fonts.ready;
+  await Promise.all(Array.from(document.images).map((im) => im.decode().catch(() => {})));
+  render(0);
+  return TL.duracion;
+}
+window.init = init; window.render = render;
+</script>
+</body>
+</html>

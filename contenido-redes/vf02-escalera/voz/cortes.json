@@ -1,0 +1,3 @@
+{"nota": "Cortes a mano sobre la toma (segundos tras recortar el silencio inicial). «internas»: pausas dentro de una frase (comas y dos puntos), para que las palabras de detrás del subtítulo esperen.",
+ "cortes": [[0.0,1.31],[2.64,3.27],[4.83,6.58],[7.42,10.2],[10.9,12.32],[13.26,15.98],[16.58,18.17],[18.79,21.78],[22.97,23.61],[24.41,26.63],[27.19,28.67],[29.59,31.56],[32.3,33.6]],
+ "internas": {"3":[[5.36,5.85]],"7":[[17.08,17.27]],"10":[[25.06,25.22]],"12":[[30.15,30.33]],"13":[[32.89,33.05]]}}
