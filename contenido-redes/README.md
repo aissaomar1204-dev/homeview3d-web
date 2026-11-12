@@ -46,6 +46,7 @@ Lo que cambia respecto a la serie de promotoras (decidido por Álvaro el 2026-11
 | pq05 | El plano más antiguo | Idea | | La estatua de Gudea con el plano de un templo (Louvre); sin decir «el más antiguo» |
 | pq06 | El metro | Idea (por comprobar) | | Francia lo sacó midiendo la Tierra (1792-1798); la medición acababa en Barcelona y Méchain escondió un error. Giro: los planos se dibujan en metros |
 | pq07 | Los triángulos | Idea (por comprobar) | | Por qué todo lo 3D está hecho de triángulos: tres puntos siempre quedan en un mismo plano. Giro: la casa, en malla |
+| pq08 | La casa sobre pilotes | Hecho | 0:46 | Para la salida de GTA 6: la casa de Jason, si fuera de verdad, y por qué está en alto. En los Cayos de Florida las casas nuevas van por encima de las inundaciones y, en primera línea, sobre pilotes con paredes que se rompen (Monroe, 44 CFR 60.3; Irma 2017). El juego solo se nombra |
 
 ## Tanda del sector (para crecer, desde noviembre de 2026)
 

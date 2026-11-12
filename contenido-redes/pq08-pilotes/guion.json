@@ -1,0 +1,19 @@
+{
+  "titulo": "¿Cómo sería la casa de Jason, el de GTA 6, si fuera de verdad?",
+  "nota": "Serie «¿Por qué…?», capítulo 8: la casa sobre pilotes (para la semana del lanzamiento de GTA 6, el 19 de noviembre de 2026). El juego solo se nombra: no sale ninguna imagen, logo, tipo de letra ni personaje suyo; la casa y la persona son dibujos nuestros, de ejemplo. Datos: en los Cayos de Florida las casas nuevas se elevan por encima del nivel de las inundaciones (condado de Monroe); en la primera línea, donde llegan las olas (zonas V), sobre pilotes, y debajo solo espacio libre o paredes hechas para romperse (44 CFR 60.3(e)); con Irma (2017) el agua llegó a 5-8 pies (1,5-2,4 m) sobre el suelo en parte de los cayos bajos y medios (NWS Key West, estimación preliminar). Que Jason vive en los Cayos de Leonida (medios que citan la descripción oficial de Rockstar) y que su casa está en alto, sobre pilotes (lo confirma Álvaro, 2026-11-12): se comprueba en el juego antes de publicar. Por eso la casa del principio ya sale sobre pilotes; con «como quieras» baja al suelo en rojo, y el corte enseña por qué no puede estar ahí. En la voz, «ge te a seis» por «GTA 6», «dos mil diecisiete» y «tres de» por «3D». Cierre neutro: tras la última frase, el logo en silencio.",
+  "fragmentos": [
+    {"n": 1, "escena": 1, "texto": "¿Cómo sería la casa de Jason, el de GTA 6, si fuera de verdad?", "pausa": 0.4},
+    {"n": 2, "escena": 1, "texto": "Vive en los Cayos de Leonida, la Florida del juego.", "pausa": 0.3},
+    {"n": 3, "escena": 1, "texto": "Y en los Cayos de verdad, una casa no se hace como quieras.", "pausa": 0.4},
+    {"n": 4, "escena": 2, "texto": "Por los huracanes.", "pausa": 0.3},
+    {"n": 5, "escena": 2, "texto": "El viento empuja el mar contra la costa, y el agua entra en tierra.", "pausa": 0.3},
+    {"n": 6, "escena": 2, "texto": "Con Irma, en 2017, el agua llegó a casi dos metros y medio sobre el suelo en parte de los Cayos.", "pausa": 0.4},
+    {"n": 7, "escena": 2, "texto": "Por eso, la ley pide que las casas nuevas queden por encima de las inundaciones.", "pausa": 0.3},
+    {"n": 8, "escena": 2, "texto": "Y en primera línea, donde llegan las olas, sobre pilotes.", "pausa": 0.4},
+    {"n": 9, "escena": 2, "texto": "Debajo, nada que frene el agua. Como mucho, paredes hechas para romperse.", "pausa": 0.3},
+    {"n": 10, "escena": 2, "texto": "Si llega el mar, esas paredes ceden… y la casa queda en pie.", "pausa": 0.4},
+    {"n": 11, "escena": 3, "texto": "Por eso la casa de Jason está en alto. En los Cayos de verdad, sería obligatorio.", "pausa": 0.5},
+    {"n": 12, "escena": 4, "texto": "En un plano, esa altura es solo una cifra.", "pausa": 0.2},
+    {"n": 13, "escena": 4, "texto": "En 3D, se entiende.", "pausa": 2.0}
+  ]
+}

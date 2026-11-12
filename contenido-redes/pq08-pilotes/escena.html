@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La casa sobre pilotes · escena</title>
+<style>
+@font-face { font-family: "Gloock"; src: url("assets/fonts/gloock.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; }
+:root { --sky: #D3E1EE; --ink: #0E1B2B; --ink-3: #4F6175; --accent: #1F5F9E; --stamp: #B3261E; --paper: #fff; --soft: #E4EDF6; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 540px; height: 960px; overflow: hidden; background: var(--sky); }
+#stage {
+  position: relative; width: 540px; height: 960px; overflow: hidden; background: var(--sky);
+  background-image: linear-gradient(rgb(14 27 43 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(14 27 43 / .045) 1px, transparent 1px);
+  background-size: 30px 30px; background-position: 15px 15px;
+  font-family: "Hanken Grotesk", Arial, sans-serif; color: var(--ink);
+}
+.sc { position: absolute; inset: 0; opacity: 0; }
+.abs { position: absolute; display: block; }
+svg.full { position: absolute; inset: 0; width: 540px; height: 960px; overflow: visible; }
+#sub { position: absolute; left: 30px; right: 30px; top: 128px; z-index: 50; text-align: center; font: 700 30px/1.2 "Hanken Grotesk"; color: var(--ink); }
+#sub span { opacity: 0; }
+#sub span.on { opacity: 1; }
+.big { position: absolute; left: 24px; right: 24px; text-align: center; font: 400 44px/1.08 "Gloock", Georgia, serif; color: var(--ink); z-index: 20; }
+.chip { position: absolute; z-index: 30; background: var(--paper); color: var(--ink); white-space: nowrap; font: 700 19px/1 "Hanken Grotesk"; padding: 12px 17px; border-radius: 999px; box-shadow: 0 10px 24px -10px rgb(14 27 43 / .55), 0 0 0 1px rgb(14 27 43 / .08); }
+.chip.ok { background: var(--accent); color: #fff; }
+.chip.mal { color: var(--stamp); }
+.tag { position: absolute; left: 0; right: 0; text-align: center; z-index: 25; font: 600 14px "Hanken Grotesk"; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+#serie { position: absolute; left: 0; right: 0; top: 74px; text-align: center; z-index: 50; font: 700 18px "Hanken Grotesk"; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 · la pregunta y la casa soñada, a ras del suelo, junto al mar -->
+  <div class="sc" id="s1">
+    <div class="big" id="b1" style="top:112px">¿Cómo sería la casa de Jason, el de GTA 6, si fuera de verdad?</div>
+    <svg class="full" viewBox="0 0 540 960"><defs><clipPath id="clip1"><rect x="0" y="232" width="540" height="556"/></clipPath></defs>
+      <g clip-path="url(#clip1)"><g id="vista"></g></g></svg>
+    <div class="chip" id="chipLeo" style="left:50%;top:712px;opacity:0">En el juego: los Cayos de Leonida</div>
+    <div class="chip ok" id="chipFl" style="left:50%;top:712px;opacity:0">De verdad: los Cayos de Florida</div>
+    <div class="tag" style="top:800px">Dibujo de ejemplo</div>
+  </div>
+
+  <!-- 2 · el corte: huracán, el mar entra, la casa sube a pilotes y las paredes de abajo ceden -->
+  <div class="sc" id="s2">
+    <svg class="full" viewBox="0 0 540 960"><defs><clipPath id="clip2"><rect x="0" y="232" width="540" height="556"/></clipPath></defs>
+      <g clip-path="url(#clip2)"><g id="corte"></g></g></svg>
+    <div class="chip mal" id="chipIrma" style="left:50%;top:244px;opacity:0">Huracán Irma · 2017</div>
+    <div class="chip" id="chipLey" style="left:50%;top:244px;opacity:0">Por encima de las inundaciones</div>
+    <div class="chip ok" id="chipSeco" style="left:50%;top:244px;opacity:0">La casa, en seco</div>
+    <div class="tag" style="top:800px">Corte de ejemplo · persona de 1,75 m</div>
+  </div>
+
+  <!-- 3 · el giro: la casa en 3D, sobre pilotes -->
+  <div class="sc" id="s3">
+    <svg class="full" viewBox="0 0 540 960"><defs><clipPath id="clip3"><rect x="0" y="232" width="540" height="556"/></clipPath></defs>
+      <g clip-path="url(#clip3)"><g id="cam"><g id="iso"></g></g></g></svg>
+    <div class="tag" style="top:800px">Dibujo de ejemplo</div>
+  </div>
+
+  <!-- 4 · en el plano, una cifra; en 3D, se entiende -->
+  <div class="sc" id="s4">
+    <svg class="full" viewBox="0 0 540 960"><defs>
+      <clipPath id="clipIzq"><rect x="26" y="300" width="232" height="330" rx="18"/></clipPath>
+      <clipPath id="clipDer"><rect x="282" y="300" width="232" height="330" rx="18"/></clipPath></defs>
+      <rect id="cardIzq" x="26" y="300" width="232" height="330" rx="18" fill="#fff" stroke="#0E1B2B" stroke-opacity=".12"/>
+      <rect id="cardDer" x="282" y="300" width="232" height="330" rx="18" fill="#fff" stroke="#0E1B2B" stroke-opacity=".12"/>
+      <g clip-path="url(#clipIzq)"><g id="miniPlano"></g></g>
+      <g clip-path="url(#clipDer)"><g id="miniIsoZoom"><g id="miniIso"></g></g></g>
+    </svg>
+    <div class="tag" id="tagIzq" style="left:26px;right:auto;width:232px;top:646px">En el plano</div>
+    <div class="tag" id="tagDer" style="left:282px;right:auto;width:232px;top:646px">En 3D</div>
+    <img class="abs" id="logo" src="assets/lockup-horizontal.svg" style="left:120px;top:795px;width:300px;opacity:0">
+    <div class="abs" id="url" style="left:0;right:0;top:876px;text-align:center;font:600 20px 'Hanken Grotesk';color:#4F6175;opacity:0">homeview3d.com</div>
+  </div>
+
+  <div id="serie">¿Por qué…?</div>
+  <div id="sub"></div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const out = (x) => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+const pop = (t, a, d = .14) => { const p = prog(t, a, a + d); return { o: p, s: .7 + .3 * out(p) + .06 * Math.sin(p * Math.PI) }; };
+const NS = 'http://www.w3.org/2000/svg';
+const INK = '#0E1B2B', INK3 = '#4F6175', ACC = '#1F5F9E', STAMP = '#B3261E';
+// casa de los Cayos (diseño propio): madera clara, contraventanas azules, tejado de chapa
+const MADERA = '#F4EEE3', MADERA2 = '#E3D8C6', CONTRA = '#6E9CC2', CHAPA = '#C9D2DA', CHAPA2 = '#AEB9C4', PILOTE = '#D9D4CB', PILOTE2 = '#BDB6AA';
+const ARENA = '#EADFCB', MAR = '#7FB2D6', MAR2 = '#5E98C4', TIERRA = '#CDBB98', PALMA = '#5E8C6A', TRONCO = '#A98B66', NEON = '#E0568E', NEON2 = '#2BB3B1';
+const f1 = (v) => (+v).toFixed(1), f2 = (v) => (+v).toFixed(2);
+let TL = null; const G = {};
+
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
+const linea = (d, w, color, padre, extra) => el('path', Object.assign({ d, fill: 'none', stroke: color || INK, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, extra || {}), padre);
+// trazo que se dibuja: pathLength = 1 y se descubre con stroke-dashoffset
+const trazo = (d, w, color, padre, extra) => linea(d, w, color, padre, Object.assign({ pathLength: 1, 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1 }, extra || {}));
+const dibuja = (e, k) => e.setAttribute('stroke-dashoffset', f2(1 - clamp(k)));
+
+// ---------- 1 · la vista: la casa soñada, a ras de suelo ----------
+// alzado: suelo en y = 600; la casa de 8 m entre x = 236 y 476, sobre pilotes (ALZA px); el mar a la izquierda
+const ALZA = 86;
+function vistaEn(g) {
+  const V = { trazos: [] };
+  const T = (d, w, c, padre) => { const e = trazo(d, w, c, padre || g); V.trazos.push(e); return e; };
+  // el sol del atardecer (de neón en el juego; normal en la vida real)
+  V.sol = el('g', { opacity: 0 }, g);
+  V.solC = el('circle', { cx: 178, cy: 522, r: 54, fill: NEON, 'fill-opacity': .22, stroke: NEON, 'stroke-width': 2.4 }, V.sol);
+  V.rayas = el('g', {}, V.sol);
+  for (let i = 0; i < 4; i++) el('rect', { x: 120, y: 532 + i * 11, width: 116, height: 3 + i, fill: '#D3E1EE' }, V.rayas);
+  // el mar, la playa y el suelo
+  V.mar = el('path', { d: 'M0 572H250L262 600H0Z', fill: MAR, 'fill-opacity': .55 }, g);
+  el('path', { d: 'M0 600H540V788H0Z', fill: ARENA }, g);
+  T('M0 572H250L262 600H540', 2.4, INK);
+  for (let i = 0; i < 4; i++) T(`M${20 + i * 56} ${582 + (i % 2) * 8}q10 -6 20 0t20 0`, 1.6, ACC);
+  // la palmera
+  T('M506 600C500 560 492 520 482 488', 5, TRONCO);
+  for (const [dx, dy] of [[-46, -6], [-30, 24], [24, 20], [40, -10], [6, -40]]) T(`M482 488q${f1(dx / 2)} ${f1(dy / 2 - 18)} ${dx} ${dy}`, 3, PALMA);
+  // los pilotes (se recogen cuando la casa baja al suelo)
+  V.pilotes = el('g', {}, g);
+  for (const x of [252, 324, 388, 460]) T(`M${x} 600V${600 - ALZA}`, 4, INK, V.pilotes);
+  T(`M246 ${600 - ALZA + 6}L200 600M238 ${600 - ALZA - 18}L192 ${600 - 24}`, 1.6, INK3, V.pilotes);
+  for (let i = 1; i < 8; i++) { const k = i / 8; T(`M${f1(246 - 46 * k)} ${f1(600 - ALZA + 6 + (ALZA - 6) * k)}h-8`, 1.4, INK3, V.pilotes); }
+  // la casa: cuerpo, tejado a cuatro aguas, porche con barandilla, puerta, ventanas y contraventanas
+  V.casa = el('g', {}, g);
+  V.cuerpo = el('path', { d: 'M246 600V516H466V600Z', fill: MADERA, opacity: 0 }, V.casa);
+  V.tejado = el('path', { d: 'M232 516L290 462H422L480 516Z', fill: CHAPA, opacity: 0 }, V.casa);
+  T('M246 600V516H466V600', 2.6, INK, V.casa);
+  T('M232 516L290 462H422L480 516Z', 2.6, INK, V.casa);
+  for (let x = 300; x < 420; x += 16) T(`M${x} 464L${f1(x - 10 + (x - 356) * .12)} 515`, 1, INK3, V.casa);
+  T('M340 600V546H372V600', 2, INK, V.casa);
+  for (const x of [268, 404]) { T(`M${x} 536H${x + 34}V566H${x}Z`, 2, INK, V.casa); T(`M${x - 9} 536V566M${x + 43} 536V566`, 6, CONTRA, V.casa); }
+  T('M236 600V584H476V600M236 584H476', 1.4, INK3, V.casa);
+  for (let x = 246; x <= 466; x += 11) T(`M${x} 584V600`, 1.1, INK3, V.casa);
+  V.borde = el('path', { d: 'M240 604V510H472V604Z', fill: 'none', stroke: STAMP, 'stroke-width': 3.2, 'stroke-dasharray': '8 6', opacity: 0 }, V.casa);
+  return V;
+}
+
+// ---------- 2 · el corte (1 m = 36 px; suelo en y = 620) ----------
+const SU = 640, M = 40, NIV = 2.6;            // suelo, metro y nivel de inundación de ejemplo (m)
+const X0C = 212, X1C = 512, H_CASA = 3.25;    // la casa en el corte y la altura del suelo de la casa sobre el terreno (ejemplo)
+const PIL = [218, 316, 410, 506];             // pilotes (eje)
+function corteEn(g) {
+  const K = {};
+  // el huracán: espiral y viento
+  K.huracan = el('g', { opacity: 0 }, g);
+  el('path', { d: 'M0 -26C14 -26 26 -14 26 0C26 14 14 26 0 26M0 26C-14 26 -26 14 -26 0C-26 -14 -14 -26 0 -26M0 -26C10 -38 26 -40 38 -34M0 26C-10 38 -26 40 -38 34',
+    fill: 'none', stroke: INK, 'stroke-width': 4, 'stroke-linecap': 'round' }, K.huracan);
+  el('circle', { r: 6, fill: INK }, K.huracan);
+  K.viento = el('g', { opacity: 0 }, g);
+  K.rachas = [];
+  for (let i = 0; i < 5; i++) K.rachas.push(el('path', { d: 'M0 0H70q14 0 14 -10', fill: 'none', stroke: INK3, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-dasharray': '18 8' }, K.viento));
+  // el agua (detrás del terreno): se dibuja en cada fotograma
+  // el terreno: fondo del mar, playa y suelo (corte)
+  el('path', { d: `M0 ${SU + 70}L120 ${SU + 62}L196 ${SU}H540V788H0Z`, fill: TIERRA }, g);
+  el('path', { d: `M0 ${SU + 70}L120 ${SU + 62}L196 ${SU}H540`, fill: 'none', stroke: INK, 'stroke-width': 2.6 }, g);
+  for (let x = 210; x < 540; x += 22) el('path', { d: `M${x} ${SU + 8}l-10 12`, stroke: '#B6A37E', 'stroke-width': 1.4 }, g);
+  // el nivel de inundación (línea discontinua, de ejemplo)
+  K.nivel = el('g', { opacity: 0 }, g);
+  el('path', { d: `M0 ${SU - NIV * M}H540`, stroke: ACC, 'stroke-width': 2.4, 'stroke-dasharray': '10 7' }, K.nivel);
+  const nt = el('text', { x: 14, y: SU - NIV * M - 10, style: "font:700 14px 'Hanken Grotesk';letter-spacing:.06em;fill:#1F5F9E" }, K.nivel); nt.textContent = 'NIVEL DE INUNDACIÓN';
+  // los pilotes: bajo el suelo, en discontinua; encima, macizos (crecen desde la casa)
+  K.pilotes = el('g', { opacity: 0 }, g);
+  K.pil = PIL.map((x) => {
+    el('path', { d: `M${x - 6} ${SU}V${SU + 70}H${x + 6}V${SU}`, fill: 'none', stroke: INK3, 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }, K.pilotes);
+    return el('rect', { x: x - 7, width: 14, fill: PILOTE, stroke: INK, 'stroke-width': 2 }, K.pilotes);
+  });
+  // paredes rompibles entre pilotes (cada una en tres trozos)
+  K.rompibles = el('g', { opacity: 0 }, g);
+  K.trozos = [];
+  for (let i = 0; i < 3; i++) {
+    const a = PIL[i] + 8, b = PIL[i + 1] - 8, alto = H_CASA * M - 14, w = b - a;
+    for (let j = 0; j < 3; j++) {
+      const y0 = SU - alto + j * alto / 3, gtr = el('g', {}, K.rompibles);
+      el('rect', { x: a, y: f1(y0), width: w, height: f1(alto / 3), fill: '#F7F2EA', stroke: INK3, 'stroke-width': 1.4 }, gtr);
+      el('path', { d: `M${a + 6} ${f1(y0 + 5)}L${b - 6} ${f1(y0 + alto / 3 - 5)}M${b - 6} ${f1(y0 + 5)}L${a + 6} ${f1(y0 + alto / 3 - 5)}`, stroke: '#C8BBA6', 'stroke-width': 1.2 }, gtr);
+      K.trozos.push({ g: gtr, cx: (a + b) / 2, cy: y0 + alto / 6, i, j });
+    }
+  }
+  K.rotulo = el('g', { opacity: 0 }, g);
+  el('rect', { x: (PIL[1] + PIL[2]) / 2 - 62, y: SU - 58, width: 124, height: 24, rx: 12, fill: '#fff' }, K.rotulo);
+  const rt = el('text', { x: f1((PIL[1] + PIL[2]) / 2), y: SU - 41, 'text-anchor': 'middle', style: "font:700 12px 'Hanken Grotesk';letter-spacing:.06em;fill:#4F6175" }, K.rotulo);
+  rt.textContent = 'PARED ROMPIBLE';
+  // la casa en corte (se mueve entera hacia arriba)
+  K.casa = el('g', {}, g);
+  const H = 2.7 * M, yS = SU, yT = SU - H, xm = (X0C + X1C) / 2;
+  el('path', { d: `M${X0C} ${yS}H${X1C}V${yT}H${X0C}Z`, fill: '#fff' }, K.casa);
+  el('path', { d: `M${X0C - 16} ${yT}L${xm} ${f1(yT - 1.6 * M)}L${X1C + 16} ${yT}Z`, fill: CHAPA, stroke: INK, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, K.casa);
+  el('path', { d: `M${X0C} ${yS - 1}H${X1C}`, stroke: INK, 'stroke-width': 9 }, K.casa);          // forjado
+  el('path', { d: `M${X0C} ${yT}H${X1C}`, stroke: INK, 'stroke-width': 4 }, K.casa);              // techo
+  el('path', { d: `M${X0C + 4} ${yS}V${yT}M${X1C - 4} ${yS}V${yT}`, stroke: INK, 'stroke-width': 8 }, K.casa);   // muros cortados
+  el('path', { d: `M${X0C + 4} ${yS - 30}V${yS - 64}`, stroke: '#fff', 'stroke-width': 9 }, K.casa); // ventana
+  el('path', { d: `M${X0C + 1} ${yS - 30}V${yS - 64}M${X0C + 7} ${yS - 30}V${yS - 64}`, stroke: ACC, 'stroke-width': 1.6 }, K.casa);
+  el('path', { d: `M${xm} ${yS}V${yT}`, stroke: INK, 'stroke-width': 4 }, K.casa);                // tabique
+  el('path', { d: `M${xm} ${yS - 6}V${yS - 76}`, stroke: '#fff', 'stroke-width': 6 }, K.casa);     // paso
+  // muebles sencillos: sofá y cama
+  el('path', { d: `M${X0C + 22} ${yS - 5}V${yS - 30}H${X0C + 32}V${yS - 18}H${X0C + 96}V${yS - 5}Z`, fill: '#fff', stroke: INK3, 'stroke-width': 1.6 }, K.casa);
+  el('path', { d: `M${X1C - 112} ${yS - 5}V${yS - 22}H${X1C - 22}V${yS - 5}ZM${X1C - 26} ${yS - 22}V${yS - 40}`, fill: '#fff', stroke: INK3, 'stroke-width': 1.6 }, K.casa);
+  // el agua, por delante de todo y transparente: se dibuja en cada fotograma
+  K.agua = el('path', { fill: MAR, 'fill-opacity': .5 }, g);
+  K.ola = el('path', { fill: 'none', stroke: MAR2, 'stroke-width': 2.4, 'stroke-linecap': 'round' }, g);
+  // la persona de referencia (silueta discontinua) y la cota de 2,4 m
+  K.persona = el('g', { opacity: 0 }, g);
+  const ph = 1.75 * M, px0 = 160;
+  el('path', { d: `M${px0 - 6} ${SU}L${px0 - 5} ${f1(SU - ph * .48)}M${px0 + 6} ${SU}L${px0 + 5} ${f1(SU - ph * .48)}M${px0 - 9} ${f1(SU - ph * .5)}L${px0 - 9} ${f1(SU - ph * .82)}H${px0 + 9}L${px0 + 9} ${f1(SU - ph * .5)}Z`,
+    fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-dasharray': '4 3', 'stroke-linejoin': 'round' }, K.persona);
+  el('circle', { cx: px0, cy: f1(SU - ph * .91), r: f1(ph * .085), fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-dasharray': '4 3' }, K.persona);
+  const pt = el('text', { x: px0, y: f1(SU - ph - 8), 'text-anchor': 'middle', style: "font:700 13px 'Hanken Grotesk';fill:#0E1B2B" }, K.persona); pt.textContent = '1,75 m';
+  K.cota = el('g', { opacity: 0 }, g);
+  K.cotaL = el('path', { stroke: STAMP, 'stroke-width': 2.6, fill: 'none', 'stroke-linecap': 'round' }, K.cota);
+  K.cotaR = el('rect', { rx: 11, width: 66, height: 26, fill: STAMP }, K.cota);
+  K.cotaT = el('text', { 'text-anchor': 'middle', style: "font:700 16px 'Hanken Grotesk';fill:#fff" }, K.cota); K.cotaT.textContent = '2,4 m';
+  // las olas que llegan (icono en la orilla)
+  K.olas = el('g', { opacity: 0 }, g);
+  el('path', { d: 'M0 0q14 -22 32 -8q-14 -2 -14 14q10 -6 20 0', fill: 'none', stroke: MAR2, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, K.olas);
+  return K;
+}
+// nivel del agua (en m sobre el suelo; −0,6 es el mar en calma)
+function aguaEn(K, nivel, t) {
+  const y = SU - nivel * M, xf = nivel > 0 ? 560 : 120 + clamp((SU + 62 - y) / 62) * 76;
+  let d = `M0 ${f1(y)}`;
+  for (let x = 0; x < xf; x += 18) d += `L${x} ${f1(y + (nivel > 0 ? 3 * Math.sin(x / 26 + t * 5) : 0))}`;
+  d += nivel > 0 ? `L560 ${f1(y)}L560 ${SU}L196 ${SU}` : `L${f1(xf)} ${f1(y)}`;
+  d += `L120 ${SU + 62}L0 ${SU + 70}Z`;
+  K.agua.setAttribute('d', d);
+  let o = '';
+  for (let x = 10; x < xf - 30; x += 60) o += `M${x} ${f1(y + 12)}q10 -6 20 0t20 0`;
+  K.ola.setAttribute('d', nivel > -0.5 ? o : '');
+}
+
+// ---------- 3 · la casa en 3D (proyección oblicua; cm) ----------
+// a hacia el este (fachada), b hacia el fondo (0 = fachada del cuerpo; el porche en b < 0), z arriba
+function mkObl(ox, oy, s) { const P = (a, b, z) => [ox + (a * .99 - b * .30) * s, oy - (a * .14 + b * .40 + z) * s]; P.s = s; return P; }
+const SUELO_CASA = 325, MURO = 270;
+function isoEn(g, P) {
+  const pt = (a, b, z) => P(a, b, z).map(f1).join(' ');
+  const poly = (pts) => 'M' + pts.map(([a, b, z]) => pt(a, b, z)).join('L') + 'Z';
+  const cara = (pts, fill, w = 1.6, extra) => el('path', Object.assign({ d: poly(pts), fill, stroke: INK, 'stroke-width': w, 'stroke-linejoin': 'round' }, extra || {}), g);
+  const E = { P, pt };
+  // arena y mar
+  const A0 = -760, A1 = 1240, B0 = -960, B1 = 1000, BM = -560, HB = 70;
+  cara([[A0, B0, -HB], [A0, B1, -HB], [A0, B1, 0], [A0, B0, 0]], '#C9B48C', 1.6);               // base: lado oeste
+  cara([[A0, B0, -HB], [A1, B0, -HB], [A1, B0, 0], [A0, B0, 0]], '#BBA57C', 1.6);               // base: frente
+  cara([[A0, BM, 0], [A1, BM, 0], [A1, B1, 0], [A0, B1, 0]], ARENA, 1.6);
+  cara([[A0, B0, 0], [A1, B0, 0], [A1, BM, 0], [A0, BM, 0]], MAR, 1.6, { 'fill-opacity': .85 });
+  // palmera detrás de la casa (en pantalla, desde su base)
+  { const [x, y] = P(1000, 760, 0), s = P.s / .3;
+    el('path', { d: `M${f1(x)} ${f1(y)}c${f1(-6 * s)} ${f1(-60 * s)} ${f1(-4 * s)} ${f1(-130 * s)} ${f1(-26 * s)} ${f1(-190 * s)}`, fill: 'none', stroke: TRONCO, 'stroke-width': f1(9 * s), 'stroke-linecap': 'round' }, g);
+    const cx = x - 26 * s, cy = y - 190 * s;
+    for (const [dx, dy] of [[-70, 10], [-50, 40], [40, 34], [66, 4], [10, -40], [-30, -30]])
+      el('path', { d: `M${f1(cx)} ${f1(cy)}q${f1(dx * .5 * s)} ${f1((dy * .5 - 26) * s)} ${f1(dx * s)} ${f1(dy * s)}`, fill: 'none', stroke: PALMA, 'stroke-width': f1(6 * s), 'stroke-linecap': 'round' }, g); }
+  E.olas = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: .85 }, g);
+  // pilotes (de atrás adelante)
+  const pil = [];
+  for (const b of [600, 300, 0, -200]) for (const a of [0, 266, 533, 800]) pil.push([a, b]);
+  pil.sort((p, q) => (q[0] + 3.3 * q[1]) - (p[0] + 3.3 * p[1]));
+  const pilote = ([a, b]) => {
+    cara([[a - 12, b - 12, 0], [a + 12, b - 12, 0], [a + 12, b - 12, SUELO_CASA - 25], [a - 12, b - 12, SUELO_CASA - 25]], PILOTE, 1.2);
+    cara([[a - 12, b - 12, 0], [a - 12, b + 12, 0], [a - 12, b + 12, SUELO_CASA - 25], [a - 12, b - 12, SUELO_CASA - 25]], PILOTE2, 1.2);
+  };
+  pil.filter(([, b]) => b >= 0).forEach(pilote);
+  // celosía rompible bajo la casa (un tramo, al fondo)
+  cara([[266, 300, 0], [533, 300, 0], [533, 300, 230], [266, 300, 230]], '#F7F2EA', 1.2, { 'fill-opacity': .85 });
+  { let d = ''; for (let a = 286; a < 513; a += 30) d += 'M' + pt(a, 300, 10) + 'L' + pt(a + 20, 300, 220); el('path', { d, stroke: '#C8BBA6', 'stroke-width': 1 }, g); }
+  // cuerpo de la casa: lateral oeste (a = 0) y fachada (b = 0), con la viga del suelo
+  const z0 = SUELO_CASA, z1 = SUELO_CASA + MURO;
+  cara([[0, 0, z0 - 25], [0, 600, z0 - 25], [0, 600, z1], [0, 0, z1]], MADERA2, 1.8);
+  cara([[0, 0, z0 - 25], [800, 0, z0 - 25], [800, 0, z1], [0, 0, z1]], MADERA, 1.8);
+  { let d = ''; for (let z = z0; z < z1; z += 30) d += 'M' + pt(0, 0, z) + 'L' + pt(800, 0, z) + 'M' + pt(0, 0, z) + 'L' + pt(0, 600, z); el('path', { d, stroke: '#D4C7B2', 'stroke-width': 1 }, g); }
+  // puerta y ventanas con contraventanas
+  cara([[360, -1, z0], [440, -1, z0], [440, -1, z0 + 210], [360, -1, z0 + 210]], '#6E8FB0', 1.6);
+  for (const a of [110, 600]) {
+    cara([[a, -1, z0 + 90], [a + 90, -1, z0 + 90], [a + 90, -1, z0 + 220], [a, -1, z0 + 220]], '#B8D3E8', 1.6);
+    cara([[a - 34, -2, z0 + 90], [a - 4, -2, z0 + 90], [a - 4, -2, z0 + 220], [a - 34, -2, z0 + 220]], CONTRA, 1.2);
+    cara([[a + 94, -2, z0 + 90], [a + 124, -2, z0 + 90], [a + 124, -2, z0 + 220], [a + 94, -2, z0 + 220]], CONTRA, 1.2);
+  }
+  cara([[-1, 220, z0 + 90], [-1, 380, z0 + 90], [-1, 380, z0 + 220], [-1, 220, z0 + 220]], '#B8D3E8', 1.6);
+  // tejado a cuatro aguas (lo que se ve: el faldón del oeste y el de delante)
+  const ex = 40, zr = z1 + 200;
+  cara([[-ex, -ex, z1], [-ex, 600 + ex, z1], [300, 300, zr]], CHAPA2, 1.8);
+  cara([[-ex, -ex, z1], [800 + ex, -ex, z1], [500, 300, zr], [300, 300, zr]], CHAPA, 1.8);
+  { let d = ''; for (let a = 50; a < 800; a += 50) { const k = a / 800; d += 'M' + pt(lerp(-ex, 800 + ex, k), -ex, z1) + 'L' + pt(lerp(300, 500, k), 300, zr); } el('path', { d, stroke: '#9FAAB5', 'stroke-width': 1 }, g); }
+  // porche: pilotes de delante, suelo, postes, techo y barandilla
+  pil.filter(([, b]) => b < 0).forEach(pilote);
+  cara([[0, -200, z0 - 25], [0, 0, z0 - 25], [0, 0, z0], [0, -200, z0]], MADERA2, 1.4);
+  cara([[0, -200, z0 - 25], [800, -200, z0 - 25], [800, -200, z0], [0, -200, z0]], MADERA2, 1.4);
+  cara([[0, -200, z0], [800, -200, z0], [800, 0, z0], [0, 0, z0]], '#E9DCC4', 1.4);
+  for (const a of [0, 400, 800]) cara([[a - 8, -200, z0], [a + 8, -200, z0], [a + 8, -200, z0 + 235], [a - 8, -200, z0 + 235]], '#fff', 1.2);
+  cara([[-30, -230, z0 + 235], [830, -230, z0 + 235], [830, 0, z0 + 262], [-30, 0, z0 + 262]], CHAPA, 1.6);
+  { let d = 'M' + pt(0, -200, z0 + 95) + 'L' + pt(800, -200, z0 + 95) + 'M' + pt(0, -110, z0 + 95) + 'L' + pt(0, 0, z0 + 95);
+    for (let a = 20; a < 800; a += 20) d += 'M' + pt(a, -200, z0) + 'L' + pt(a, -200, z0 + 95);
+    for (let b = -100; b < 0; b += 20) d += 'M' + pt(0, b, z0) + 'L' + pt(0, b, z0 + 95);
+    el('path', { d, stroke: INK, 'stroke-width': 1.3 }, g); }
+  // escalera hacia el oeste: 13 tabicas de 25 y huellas de 36
+  for (let k = 0; k <= 12; k++) {
+    const a1 = -k * 36, a0 = a1 - 36, z = SUELO_CASA - (k + 1) * 25;
+    cara([[a0, -200, z], [a1, -200, z], [a1, -110, z], [a0, -110, z]], '#E9DCC4', 1.1);
+    cara([[a0, -200, z - 25], [a0, -110, z - 25], [a0, -110, z], [a0, -200, z]], MADERA2, 1.1);
+  }
+  cara([[-468, -202, 0], [0, -202, SUELO_CASA - 25], [0, -202, SUELO_CASA], [-468, -202, 25]], MADERA2, 1.4);
+  el('path', { d: 'M' + pt(-468, -205, 95) + 'L' + pt(0, -205, SUELO_CASA + 95), stroke: INK, 'stroke-width': 2.4, 'stroke-linecap': 'round' }, g);
+  // la altura del suelo de la casa (cota)
+  E.cota = el('g', { opacity: 0 }, g);
+  { const [x0, y0] = P(-60, -300, 0), [x1, y1] = P(-60, -300, SUELO_CASA);
+    el('path', { d: `M${f1(x0 - 7)} ${f1(y0)}H${f1(x0 + 7)}M${f1(x0)} ${f1(y0)}L${f1(x1)} ${f1(y1)}M${f1(x1 - 7)} ${f1(y1)}H${f1(x1 + 7)}`, stroke: ACC, 'stroke-width': 2.6, 'stroke-linecap': 'round' }, E.cota);
+    el('rect', { x: f1(x0 - 84), y: f1((y0 + y1) / 2 - 13), width: 74, height: 26, rx: 11, fill: ACC }, E.cota);
+    const tx = el('text', { x: f1(x0 - 47), y: f1((y0 + y1) / 2 + 6), 'text-anchor': 'middle', style: "font:700 16px 'Hanken Grotesk';fill:#fff" }, E.cota); tx.textContent = '3,25 m'; }
+  return E;
+}
+function olasEn(E, t) {
+  let d = '';
+  for (let i = 0; i < 8; i++) { const a = -700 + i * 250 + ((t * 60) % 250), b = -640 - (i % 3) * 110; if (a + 100 < 1240) d += 'M' + E.pt(a, b, 0) + 'L' + E.pt(a + 100, b, 0); }
+  E.olas.setAttribute('d', d);
+}
+
+// ---------- 4 · el plano: la casa en alzado, con su cota (una cifra) ----------
+function miniPlanoEn(g) {
+  const su = 540, m = 18, x0 = 50, x1 = 192;
+  el('path', { d: `M34 ${su}H250`, stroke: INK, 'stroke-width': 2 }, g);
+  for (let x = 40; x < 250; x += 14) el('path', { d: `M${x} ${su}l-7 9`, stroke: INK3, 'stroke-width': 1 }, g);
+  const y0 = su - H_CASA * m, y1 = y0 - 2.7 * m;
+  for (const x of [x0 + 8, 100, 142, x1 - 8]) el('path', { d: `M${x} ${su}V${f1(y0)}`, stroke: INK, 'stroke-width': 2 }, g);
+  el('path', { d: `M${x0} ${f1(y0)}H${x1}V${f1(y1)}H${x0}Z`, fill: 'none', stroke: INK, 'stroke-width': 2 }, g);
+  el('path', { d: `M${x0 - 8} ${f1(y1)}L${x0 + 34} ${f1(y1 - 28)}H${x1 - 34}L${x1 + 8} ${f1(y1)}`, fill: 'none', stroke: INK, 'stroke-width': 2 }, g);
+  el('path', { d: `M108 ${f1(y0)}V${f1(y0 - 38)}H134V${f1(y0)}`, fill: 'none', stroke: INK, 'stroke-width': 1.6 }, g);
+  // la cota: solo una cifra
+  el('path', { d: `M${x1 + 6} ${f1(y0)}H246M${x1 + 18} ${f1(y0)}l-6 -8`, fill: 'none', stroke: ACC, 'stroke-width': 1.6 }, g);
+  const tx = el('text', { x: x1 + 10, y: f1(y0 - 12), style: "font:700 15px 'Hanken Grotesk';fill:#1F5F9E" }, g); tx.textContent = '+3,25';
+  const t2 = el('text', { x: 142, y: su + 34, 'text-anchor': 'middle', style: "font:600 11px 'Hanken Grotesk';letter-spacing:.08em;fill:#4F6175" }, g); t2.textContent = 'ALZADO · E 1:100';
+}
+
+function build() {
+  G.vista = vistaEn($('#vista'));
+  G.corte = corteEn($('#corte'));
+  G.iso = isoEn($('#iso'), mkObl(206, 652, .36));
+  miniPlanoEn($('#miniPlano'));
+  G.mini = isoEn($('#miniIso'), mkObl(350, 540, .16));
+}
+
+// subtítulos: si la frase es larga, se parte por la puntuación más cercana a la mitad
+let lastSub = -1;
+function trozosDe(f) {
+  if (f.texto.length <= 52) return [[0, f.palabras.length]];
+  const n = f.palabras.length, total = f.texto.length; let mejor = -1, dist = 1e9, acc = 0;
+  for (let i = 0; i < n - 1; i++) {
+    acc += f.palabras[i].w.length + 1;
+    if (/[,.:…]$/.test(f.palabras[i].w) && Math.abs(acc - total / 2) < dist) { dist = Math.abs(acc - total / 2); mejor = i; }
+  }
+  if (mejor < 0) mejor = Math.floor(n / 2) - 1;
+  return [[0, mejor + 1], [mejor + 1, n]];
+}
+function subtitles(t) {
+  const s = $('#sub');
+  const f = TL.fragmentos.find((x) => t >= x.start - .05 && t < x.end + Math.max(.15, Math.min(.45, x.pausa * .35)));
+  let desde = 0, hasta = 0;
+  if (f) { const tr = trozosDe(f); [desde, hasta] = tr[0]; if (tr.length > 1 && t >= f.palabras[tr[1][0]].t - .05) [desde, hasta] = tr[1]; }
+  const id = f && !f.ocultar ? f.n * 100 + desde : -1;
+  if (id !== lastSub) { s.innerHTML = id === -1 ? '' : f.palabras.slice(desde, hasta).map((w) => `<span>${w.w}</span>`).join(' '); lastSub = id; }
+  if (id !== -1) s.querySelectorAll('span').forEach((x, i) => x.classList.toggle('on', t >= f.palabras[desde + i].t));
+}
+const chip = (s, t, a, fin = 1e9) => { const p = pop(t, a, .2), q = 1 - prog(t, fin, fin + .2); $(s).style.opacity = p.o * q; $(s).style.transform = `translateX(-50%) scale(${p.s})`; };
+
+function render(t) {
+  const C = TL.cues, E = TL.escenas, ES = {}; E.forEach((e) => ES[e.n] = e);
+  E.forEach((e, i) => {
+    const s = $('#s' + e.n); if (!s) return;
+    const inn = i === 0 ? 1 : prog(t, e.start, e.start + .12);
+    const outp = i === E.length - 1 ? 0 : prog(t, e.end, e.end + .12);
+    s.style.opacity = inn * (1 - outp);
+  });
+  const F = {}; TL.fragmentos.forEach((f) => F[f.n] = f);
+
+  // ---- 1 · la casa soñada, a ras de suelo ----
+  { const V = G.vista, n = V.trazos.length, k = prog(t, .2, 2.8);
+    V.trazos.forEach((e, i) => dibuja(e, k * (n * .45 + 1) - i * .45));
+    const relleno = prog(t, 2.4, 3.2); V.cuerpo.setAttribute('opacity', f2(relleno)); V.tejado.setAttribute('opacity', f2(relleno));
+    $('#b1').style.opacity = 1 - prog(t, F[2].start - .25, F[2].start + .05);
+    // en el juego, el sol de neón; de verdad, un sol normal
+    const real = prog(t, C.verdad - .2, C.verdad + .3);
+    V.solC.setAttribute('fill', real > .5 ? '#F2C14E' : NEON); V.solC.setAttribute('stroke', real > .5 ? '#E0A82E' : NEON);
+    V.rayas.setAttribute('opacity', f2(1 - real)); V.sol.setAttribute('opacity', f2(prog(t, 1.4, 2.2)));
+    V.mar.setAttribute('fill', real > .5 ? MAR : NEON2);
+    chip('#chipLeo', t, C.leonida + .1, C.verdad - .3);
+    chip('#chipFl', t, C.verdad);
+    // «como quieras»: la casa baja al suelo (los pilotes se recogen) y se marca en rojo
+    const baja = ease(prog(t, C.quieras - .55, C.quieras + .05));
+    V.casa.setAttribute('transform', `translate(0 ${f1(-ALZA * (1 - baja))})`);
+    V.pilotes.setAttribute('transform', `translate(0 600) scale(1 ${f2(Math.max(.001, 1 - baja))}) translate(0 -600)`);
+    V.pilotes.setAttribute('opacity', f2(1 - prog(baja, .7, 1)));
+    V.borde.setAttribute('opacity', f2(prog(t, C.quieras - .05, C.quieras + .15)));
+    const zoom = 1.3 + .06 * ease(prog(t, 0, ES[1].end));
+    $('#vista').setAttribute('transform', `translate(270 640) scale(${f2(zoom)}) translate(-300 -600)`); }
+
+  // ---- 2 · el corte ----
+  { const K = G.corte;
+    // el huracán y el viento: con el mar que entra y cuando vuelve
+    const hayHu = clamp(1 - prog(t, C.ley - .2, C.ley + .2) + prog(t, C.llega - .3, C.llega) * (1 - prog(t, C.pie, C.pie + .3)));
+    const hu = pop(t, C.huracan, .25);
+    K.huracan.setAttribute('opacity', f2(hu.o * hayHu));
+    K.huracan.setAttribute('transform', `translate(70 300) rotate(${f1(-t * 160)}) scale(${f2(hu.s)})`);
+    K.viento.setAttribute('opacity', f2(prog(t, C.viento - .2, C.viento + .2) * hayHu));
+    K.rachas.forEach((r, i) => { const x = ((t * 180 + i * 130) % 700) - 160; r.setAttribute('transform', `translate(${f1(x)} ${330 + i * 38})`); });
+    // el agua: sube con el viento hasta 2,4 m y baja; vuelve con «si llega el mar» y se va
+    let nivel = -0.6;
+    nivel = lerp(nivel, 2.4, ease(prog(t, C.viento + .3, C.irma + .6)));
+    nivel = lerp(nivel, -0.6, ease(prog(t, C.ley + .1, C.ley + 1.2)));
+    nivel = lerp(nivel, 2.3, ease(prog(t, C.llega + .1, C.ceden - .1)));
+    nivel = lerp(nivel, -0.6, ease(prog(t, C.pie + .1, ES[2].end)));
+    aguaEn(K, nivel, t);
+    // la persona de referencia y la cota de 2,4 m
+    const fueraIrma = 1 - prog(t, C.ley, C.ley + .3);
+    K.persona.setAttribute('opacity', f2(prog(t, C.irma, C.irma + .3) * fueraIrma));
+    const kc = ease(prog(t, C.cota - .2, C.cota + .3)), yc = SU - 2.4 * M * kc, xc = 112;
+    K.cotaL.setAttribute('d', `M${xc - 7} ${SU}H${xc + 7}M${xc} ${SU}V${f1(yc)}` + (kc > .02 ? `M${xc - 7} ${f1(yc)}H${xc + 7}` : ''));
+    K.cotaR.setAttribute('x', xc - 33 - 46); K.cotaR.setAttribute('y', f1(SU - 2.4 * M * .5 - 13));
+    K.cotaT.setAttribute('x', xc - 46); K.cotaT.setAttribute('y', f1(SU - 2.4 * M * .5 + 6));
+    K.cotaR.setAttribute('opacity', f2(prog(kc, .8, 1))); K.cotaT.setAttribute('opacity', f2(prog(kc, .8, 1)));
+    K.cota.setAttribute('opacity', f2(prog(t, C.cota - .25, C.cota - .1) * fueraIrma));
+    chip('#chipIrma', t, C.irma + .1, C.ley - .1);
+    // la ley: el nivel de inundación y la casa que sube por encima
+    K.nivel.setAttribute('opacity', f2(prog(t, C.ley + .2, C.ley + .6)));
+    const sube = ease(prog(t, C.encima - .2, C.encima + .9)), dy = -H_CASA * M * sube;
+    K.casa.setAttribute('transform', `translate(0 ${f1(dy)})`);
+    chip('#chipLey', t, C.encima + .2, C.olas - .2);
+    // los pilotes crecen desde la casa hasta el suelo
+    const kp = ease(prog(t, C.pilotes - .3, C.pilotes + .5));
+    K.pilotes.setAttribute('opacity', f2(prog(t, C.pilotes - .35, C.pilotes - .2)));
+    K.pil.forEach((r) => { r.setAttribute('y', f1(SU + dy)); r.setAttribute('height', f1(Math.max(0, -dy * kp))); });
+    const ol = pop(t, C.olas, .2);
+    K.olas.setAttribute('opacity', f2(ol.o * (1 - prog(t, C.debajo, C.debajo + .3))));
+    K.olas.setAttribute('transform', `translate(140 ${SU - 30}) scale(${f2(ol.s * 1.4)})`);
+    // paredes rompibles: aparecen y, con el mar, ceden en trozos que se lleva el agua
+    const hayParedes = prog(t, C.paredes - .2, C.paredes + .2);
+    K.rompibles.setAttribute('opacity', f2(hayParedes));
+    K.rotulo.setAttribute('opacity', f2(hayParedes * (1 - prog(t, C.ceden - .3, C.ceden))));
+    const rompe = prog(t, C.ceden - .05, C.ceden + 1.6);
+    K.trozos.forEach((q, n) => {
+      const k = clamp(rompe * 1.3 - (n % 3) * .08), dx = 140 * k + 30 * q.i * k, dyq = -10 * Math.sin(k * Math.PI) + 18 * k * (q.j - 1), rot = (n % 2 ? 1 : -1) * 70 * k;
+      q.g.setAttribute('transform', `translate(${f1(dx)} ${f1(dyq)}) rotate(${f1(rot)} ${f1(q.cx)} ${f1(q.cy)})`);
+      q.g.setAttribute('opacity', f2(1 - prog(k, .55, 1)));
+    });
+    chip('#chipSeco', t, C.pie - .4);
+    const zoom = 1 + .03 * ease(prog(t, ES[2].start, ES[2].end));
+    $('#corte').setAttribute('transform', `translate(270 560) scale(${f2(zoom)}) translate(-270 -560)`); }
+
+  // ---- 3 · el giro: la casa en 3D ----
+  { const a = prog(t, ES[3].start, ES[3].start + .6);
+    const z = lerp(.92, 1.06, ease(prog(t, ES[3].start, ES[3].end)));
+    $('#cam').setAttribute('transform', `translate(270 520) scale(${f2(z * (.96 + .04 * out(a)))}) translate(-270 -520)`);
+    olasEn(G.iso, t);
+    G.iso.cota.setAttribute('opacity', f2(prog(t, C.asi - .1, C.asi + .3))); }
+
+  // ---- 4 · plano y 3D ----
+  { const izq = prog(t, ES[4].start, ES[4].start + .3), der = pop(t, C.tresd - .05, .2);
+    ['#cardIzq', '#miniPlano', '#tagIzq'].forEach((s) => { $(s).style.opacity = izq; });
+    $('#cardDer').style.opacity = der.o; $('#miniIsoZoom').style.opacity = der.o; $('#tagDer').style.opacity = der.o;
+    $('#miniIsoZoom').setAttribute('transform', `translate(398 465) scale(${f2(der.s)}) translate(-398 -465)`);
+    olasEn(G.mini, t);
+    $('#logo').style.opacity = prog(t, C.logo, C.logo + .4); $('#url').style.opacity = prog(t, C.logo + .2, C.logo + .6); }
+
+  subtitles(t);
+}
+
+async function init(tl) {
+  TL = tl; build();
+  await document.fonts.ready;
+  await Promise.all(Array.from(document.images).map((im) => im.decode().catch(() => {})));
+  render(0);
+  return TL.duracion;
+}
+window.init = init; window.render = render;
+</script>
+</body>
+</html>
