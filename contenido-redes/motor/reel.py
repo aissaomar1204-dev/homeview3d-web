@@ -133,6 +133,12 @@ def pista(d, tl, trozos):
     # los efectos se apartan cuando habla Tony
     e = np.abs(v); k = int(.12 * SR); e = np.convolve(e, np.ones(k) / k, "same"); x *= 1 - .45 * np.clip(e / .06, 0, 1)
     x = np.tanh(x * 1.1) / 1.1
+    # ningún golpe suena más fuerte que la voz: nivel de los efectos (30 ms) limitado a la mitad del de la voz alta
+    if trozos:
+        k = int(.03 * SR); niv = lambda y: np.sqrt(np.convolve(y.astype(np.float64) ** 2, np.ones(k) / k, "same").clip(0))
+        nv = niv(v); techo = .5 * np.percentile(nv[nv > .02], 95); g = np.minimum(1, techo / np.maximum(niv(x), 1e-6))
+        a = int(.02 * SR); g = -np.array([(-g[max(0, i - a):i + a + 64]).max() for i in range(0, n, 64)])  # se adelanta al golpe
+        x *= np.convolve(np.interp(np.arange(n), np.arange(len(g)) * 64, g), np.ones(k) / k, "same").astype(np.float32)
     return v + x
 
 

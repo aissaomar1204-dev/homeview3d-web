@@ -35,7 +35,7 @@ los dibujos planos de las otras series, sino el motor de `motor/` (guía en `mot
 | 3d01 | Boca abajo | Hecho | 0:23 | Lo que se cae de la casa es lo que compra la gente; arriba quedan paredes y metros, como en el plano |
 | 3d02 | La casa invisible | Hecho | 0:24 | El comprador no ve la casa que le vendes sobre plano |
 | 3d03 | La terraza que no existe | Hecho | 0:24 | A qué hora se va el sol de una terraza que aún no se ha construido |
-| 3d04 | El mazo | En render | 0:26 | Cambiar un tabique antes de la obra (cubre el ángulo del 05) |
+| 3d04 | El mazo | Hecho | 0:26 | Cambiar un tabique antes de la obra (cubre el ángulo del 05) |
 | 3d05 | El stand | Hecho | 0:26 | La casa no cabe en el stand; en el móvil, sí (cubre el ángulo del 07) |
 | 3d06 | Menos de dos centímetros | Hecho | 0:30 | A escala del plano, el comprador es diminuto |
 

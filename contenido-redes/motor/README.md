@@ -47,3 +47,4 @@ Suelo en y=0, muros hasta 2,60 (cortados a 1,15 en 'maqueta'). x de 0 (oeste) a 
 - El corte de plano va en `ini - .06`, que es cuando entra el subtítulo; si no, el texto sale un fotograma sobre el plano anterior.
 - Si hay una pausa larga dentro de una frase («Y tu stand… cuatro»), comprueba el tiempo de la palabra en el audio y corrígelo en `preparar()`.
 - Brazos de `persona()` a más de unos 60° dejan un hueco en el hombro.
+- El motor limita los efectos para que ningún golpe suene más fuerte que la voz (unos 6 dB por debajo de la voz alta); no hace falta bajarlos en `sonidos.py`.
