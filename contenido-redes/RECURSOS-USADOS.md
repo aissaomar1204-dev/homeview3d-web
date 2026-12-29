@@ -29,7 +29,9 @@ Imágenes en `homeview3d-web/public/assets/` (`home/img/`, `img/`, `hero/`, `vid
 | 3d01 · Boca abajo (tanda 3D) | Villa en 3D con el motor. La casa que gira 180° y suelta los muebles, persona en el sofá viendo el fútbol, otra dormida en la cama y otra en la tumbona, casa vacía con cotas que se aplasta en plano, declaración con ramo a un tabique, muebles que vuelven a caer en su sitio |
 | 3d02 · La casa invisible (tanda 3D) | Villa en 3D con el motor. Gente sentada, tumbada y apoyada en el vacío, muebles y muros de neón azul, contrato y bolígrafo gigantes, choque con una pared invisible, interruptor de 2 m y la casa que crece desde el suelo |
 | 3d03 · La terraza que no existe (tanda 3D) | Villa en 3D con el motor. Terraza que se deshace en un solar, arco del sol real del 21 de junio, reloj de sol a cámara rápida, atardecer desde la terraza, comercial en el solar y ladrillo suelto |
+| 3d04 · El mazo (tanda 3D) | Villa en 3D con el motor. Mazo gigante que revienta un tabique en ladrillos, escombro y polvo en el salón, obrero y técnico que se señalan, rebobinado con ◀◀, mano que arrastra el tabique azul con la cota en vivo, cliente que ve, cambia y aprueba, dos peanas: 3D arriba y ladrillo abajo |
 | 3d05 · El stand (tanda 3D) | Villa en 3D con el motor. Casa colgada de una grúa que cae sobre un stand de feria, maqueta, folleto y cuenco de caramelos, casa que se dobla y entra en un móvil gigante, casa sobre la mesa de la cocina, calendario del lunes |
+| 3d06 · Menos de dos centímetros (tanda 3D) | Villa en 3D con el motor. Persona de 1,72 cm sobre un plano 1:100 con moneda, goma, taza y lápiz gigantes, regla de acero con cota, puerta que no existe, mano gigante que señala el salón, caída por una mancha de tinta hasta el salón real |
 
 Repetidos entre 03 y 01: plano en líneas, pantallas del móvil, promoción de día y de noche y la casa reservada.
 A partir de ahora quedan **gastados** y no se vuelven a usar.
