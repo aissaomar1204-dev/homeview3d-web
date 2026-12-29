@@ -24,6 +24,21 @@ Para hacer un reel nuevo con Claude Code basta con abrir el repo en esta rama y 
 Los guiones originales de los ocho están en `guiones/guiones-homeview.html` (ábrelo en el navegador). Son un punto de
 partida: al producirlos se adaptan para no repetir escenas (ver más abajo).
 
+## Tanda 3D (para captar clientes, diciembre de 2026)
+
+Reels de 23-30 s para promotoras y constructoras: la primera imagen es un imposible hecho con la villa en 3D. No usan
+los dibujos planos de las otras series, sino el motor de `motor/` (guía en `motor/README.md`). Guiones y normas en
+`guiones/tanda-3d.md`. Carpetas `3dNN-titulo`. Cierre de la serie: «Mándame el plano. Te enseño la casa.».
+
+| Nº | Título | Estado | Duración | Ángulo |
+| --- | --- | --- | --- | --- |
+| 3d01 | Boca abajo | Hecho | 0:23 | Lo que se cae de la casa es lo que compra la gente; arriba quedan paredes y metros, como en el plano |
+| 3d02 | La casa invisible | Hecho | 0:24 | El comprador no ve la casa que le vendes sobre plano |
+| 3d03 | La terraza que no existe | Hecho | 0:24 | A qué hora se va el sol de una terraza que aún no se ha construido |
+| 3d04 | El mazo | En render | 0:26 | Cambiar un tabique antes de la obra (cubre el ángulo del 05) |
+| 3d05 | El stand | En render | 0:26 | La casa no cabe en el stand; en el móvil, sí (cubre el ángulo del 07) |
+| 3d06 | Menos de dos centímetros | En render | 0:30 | A escala del plano, el comprador es diminuto |
+
 ## Serie general «¿Por qué…?» (para crecer en seguidores)
 
 Desde noviembre de 2026, una segunda serie para **público general**: curiosidades sobre el origen de los planos, la
