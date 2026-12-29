@@ -37,7 +37,7 @@ los dibujos planos de las otras series, sino el motor de `motor/` (guía en `mot
 | 3d03 | La terraza que no existe | Hecho | 0:24 | A qué hora se va el sol de una terraza que aún no se ha construido |
 | 3d04 | El mazo | En render | 0:26 | Cambiar un tabique antes de la obra (cubre el ángulo del 05) |
 | 3d05 | El stand | Hecho | 0:26 | La casa no cabe en el stand; en el móvil, sí (cubre el ángulo del 07) |
-| 3d06 | Menos de dos centímetros | En render | 0:30 | A escala del plano, el comprador es diminuto |
+| 3d06 | Menos de dos centímetros | Hecho | 0:30 | A escala del plano, el comprador es diminuto |
 
 ## Serie general «¿Por qué…?» (para crecer en seguidores)
 
