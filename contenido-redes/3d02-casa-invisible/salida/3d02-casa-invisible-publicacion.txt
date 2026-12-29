@@ -3,7 +3,7 @@ Ficha de publicación
 ================================================================
 
 ARCHIVOS
-- 3d02-casa-invisible-1080.mp4  → el que se publica (1080x1920, unos 25 s)
+- 3d02-casa-invisible-1080.mp4  → el que se publica (1080x1920, 0:24)
 - 3d02-casa-invisible-ligero.mp4 → solo para revisar en el móvil, no publicar
 
 DE QUÉ VA (en una línea)
