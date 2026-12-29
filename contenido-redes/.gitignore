@@ -10,3 +10,7 @@
 */salida/*-voz-guia.mp4
 */salida/*-sin-voz.mp4
 */salida/*-ligero.mp4
+*/salida/_*
+*/salida/*-SIN-VOZ.mp4
+__pycache__/
+_*/

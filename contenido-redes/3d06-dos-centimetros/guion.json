@@ -1,0 +1,78 @@
+{
+ "titulo": "Menos de dos centímetros",
+ "nota": "Tanda 3D (diciembre de 2026). «hueco» = segundos de silencio tras la frase, ya en el montaje.",
+ "fragmentos": [
+  {
+   "n": 1,
+   "escena": 1,
+   "texto": "Tu comprador mide menos de dos centímetros.",
+   "hueco": 0.25
+  },
+  {
+   "n": 2,
+   "escena": 1,
+   "texto": "Al menos, en tu plano.",
+   "hueco": 0.3
+  },
+  {
+   "n": 3,
+   "escena": 2,
+   "texto": "A escala uno cien, una persona es esto.",
+   "hueco": 0.3
+  },
+  {
+   "n": 4,
+   "escena": 2,
+   "texto": "Y desde aquí abajo, todo son rayas.",
+   "hueco": 0.3
+  },
+  {
+   "n": 5,
+   "escena": 3,
+   "texto": "¿Esto es una puerta… o una ventana?",
+   "hueco": 0.25
+  },
+  {
+   "n": 6,
+   "escena": 3,
+   "texto": "Y encima le preguntas si el salón le parece grande.",
+   "hueco": 0.4
+  },
+  {
+   "n": 7,
+   "escena": 4,
+   "texto": "Ponlo a tamaño real.",
+   "hueco": 1.0
+  },
+  {
+   "n": 8,
+   "escena": 5,
+   "texto": "Este es el salón. Esta, la luz.",
+   "hueco": 0.2
+  },
+  {
+   "n": 9,
+   "escena": 5,
+   "texto": "Y este, su sitio en el sofá.",
+   "hueco": 0.3
+  },
+  {
+   "n": 10,
+   "escena": 5,
+   "texto": "Ahora, pregúntaselo otra vez.",
+   "hueco": 0.4
+  },
+  {
+   "n": 11,
+   "escena": 6,
+   "texto": "Mándame el plano.",
+   "hueco": 0.12
+  },
+  {
+   "n": 12,
+   "escena": 6,
+   "texto": "Te enseño la casa.",
+   "hueco": 1.8
+  }
+ ]
+}

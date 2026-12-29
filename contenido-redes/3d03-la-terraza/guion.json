@@ -1,0 +1,78 @@
+{
+ "titulo": "La terraza que no existe",
+ "nota": "Tanda 3D (diciembre de 2026). «hueco» = segundos de silencio tras la frase, ya en el montaje.",
+ "fragmentos": [
+  {
+   "n": 1,
+   "escena": 1,
+   "texto": "Esta terraza no existe.",
+   "hueco": 0.15
+  },
+  {
+   "n": 2,
+   "escena": 1,
+   "texto": "Y ya sé a qué hora se va el sol.",
+   "hueco": 0.4
+  },
+  {
+   "n": 3,
+   "escena": 2,
+   "texto": "Veintiuno de junio, en la Costa del Sol.",
+   "hueco": 0.2
+  },
+  {
+   "n": 4,
+   "escena": 2,
+   "texto": "A las diez de la mañana, sombra.",
+   "hueco": 0.3
+  },
+  {
+   "n": 5,
+   "escena": 2,
+   "texto": "A las tres de la tarde, sol de lleno.",
+   "hueco": 0.3
+  },
+  {
+   "n": 6,
+   "escena": 3,
+   "texto": "Y a las nueve… esto.",
+   "hueco": 1.0
+  },
+  {
+   "n": 7,
+   "escena": 4,
+   "texto": "Tu comprador te lo va a preguntar.",
+   "hueco": 0.12
+  },
+  {
+   "n": 8,
+   "escena": 4,
+   "texto": "Puedes decirle: «creo que sí».",
+   "hueco": 0.3
+  },
+  {
+   "n": 9,
+   "escena": 5,
+   "texto": "O puedes enseñárselo.",
+   "hueco": 0.2
+  },
+  {
+   "n": 10,
+   "escena": 5,
+   "texto": "Antes de poner un solo ladrillo.",
+   "hueco": 0.5
+  },
+  {
+   "n": 11,
+   "escena": 6,
+   "texto": "Mándame el plano.",
+   "hueco": 0.12
+  },
+  {
+   "n": 12,
+   "escena": 6,
+   "texto": "Te enseño la casa.",
+   "hueco": 1.8
+  }
+ ]
+}
