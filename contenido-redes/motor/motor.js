@@ -140,7 +140,7 @@ export async function arrancar(tl, escenaUrl, villaUrl) {
     dom(html, estilo = '') { const d = document.createElement('div'); d.style.cssText = 'position:absolute;' + estilo; d.innerHTML = html; capa.append(d); return d; },
     chip(txt, clase = '') { const d = document.createElement('div'); d.className = 'chip ' + clase; d.textContent = txt; d.style.opacity = 0; capa.append(d); return d; },
     // coloca un elemento DOM sobre un punto 3D (en px de 540x960)
-    anclar(el, p, dx = 0, dy = 0) { const q = p.clone().project(cam); el.style.left = (q.x * .5 + .5) * 540 + dx + 'px'; el.style.top = (-q.y * .5 + .5) * 960 + dy + 'px'; el.style.transform = 'translate(-50%,-50%)'; return q.z < 1; },
+    anclar(el, p, dx = 0, dy = 0) { cam.updateMatrixWorld(); const q = p.clone().project(cam); el.style.left = (q.x * .5 + .5) * 540 + dx + 'px'; el.style.top = (-q.y * .5 + .5) * 960 + dy + 'px'; el.style.transform = 'translate(-50%,-50%)'; return q.z < 1; },
     rotulo(txt) { document.getElementById('tag').textContent = txt; },
     lineas(malla, color = '#0E1B2B', angulo = 25) { const l = new T.LineSegments(new T.EdgesGeometry(malla.geometry, angulo), new T.LineBasicMaterial({color, transparent: true})); malla.updateWorldMatrix(true, false); l.applyMatrix4(malla.matrixWorld); return l; },
     sinSub: new Set(),        // números de frase que no llevan subtítulo (se leen en grande)

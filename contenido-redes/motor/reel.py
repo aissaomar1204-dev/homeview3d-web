@@ -136,11 +136,21 @@ def pista(d, tl, trozos):
     return v + x
 
 
+def nivel(f):
+    """Filtro que deja el sonido en -14 LUFS con ganancia fija (sin bombeo) y picos por debajo de -1,9 dB."""
+    g = 0.0
+    for _ in range(3):
+        af = f"volume={g:.2f}dB,alimiter=limit=0.8:level=false"
+        r = subprocess.run([ffmpeg(), "-hide_banner", "-nostats", "-i", str(f), "-af", af + ",ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+        g += -14 - float(r[r.rindex("Integrated loudness"):].split("I:")[1].split("LUFS")[0])
+    return f"volume={g:.2f}dB,alimiter=limit=0.8:level=false"
+
+
 def montar(d, tl, trozos, fr):
     wav, sal = d / "salida/_audio.wav", d / f"salida/{d.name}-1080{'' if tl['voz'] else '-SIN-VOZ'}.mp4"
     S.escribir(wav, pista(d, tl, trozos))
     subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(fr / "%05d.jpg"), "-i", str(wav), "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "9M", "-bufsize", "14M", "-color_range", "tv", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(sal)], check=True)
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "9M", "-bufsize", "14M", "-color_range", "tv", "-af", nivel(wav), "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(sal)], check=True)
     subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(sal), "-vf", "scale=540:960", "-crf", "28", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(d / f"salida/{d.name}-ligero.mp4")], check=True)
     wav.unlink(); print("listo:", sal, f"{sal.stat().st_size / 1e6:.1f} MB")
 

@@ -39,3 +39,11 @@ Suelo en y=0, muros hasta 2,60 (cortados a 1,15 en 'maqueta'). x de 0 (oeste) a 
 - Dormitorio principal: x 3-9, z -1,9 a -4,7; cama (4,7, -3,4), superficie a y≈0,6. Baño: z -0,1 a -1,85.
 - Dormitorio de dos camas: (1,8, -9,6), cabecero al sur. Tercer dormitorio: cama (4,4, -11,1). Patio con césped: z -12,6 a -14,05.
 - Escalera de bajada: x 7,9-9, z -4,85 a -8,45.
+
+## Trucos y fallos conocidos (tanda 3D)
+- `M.camara` falla si se mira justo en vertical: inclina un poco la cámara.
+- Con el corte «maqueta» quedan flotando baldas, cuadros y armarios altos: ocúltalos en la escena.
+- Sin techo se cuela sol bajo en las habitaciones: pon un techo invisible que dé sombra.
+- El corte de plano va en `ini - .06`, que es cuando entra el subtítulo; si no, el texto sale un fotograma sobre el plano anterior.
+- Si hay una pausa larga dentro de una frase («Y tu stand… cuatro»), comprueba el tiempo de la palabra en el audio y corrígelo en `preparar()`.
+- Brazos de `persona()` a más de unos 60° dejan un hueco en el hombro.
