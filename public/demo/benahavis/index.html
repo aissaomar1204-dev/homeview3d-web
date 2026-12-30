@@ -4,77 +4,82 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Residencial Benahavís · Experiencia inmersiva</title>
-<meta name="description" content="Demo de visualización inmersiva: masterplan, vivienda con corte por plantas, planos y estancias a pantalla completa.">
-<link rel="stylesheet" href="estilos.css?v=0.1.4">
+<title>Residencial Benahavís · Home View 3D</title>
+<meta name="description" content="Promoción ficticia, hecha por Home View 3D como muestra. Fictional development, made by Home View 3D as a sample.">
+<link rel="stylesheet" href="estilos.css?v=0.2.0">
+<!-- Textos ES/EN y elección de idioma. Va aquí para que la página no se vea antes en el otro idioma -->
+<script src="textos.js?v=0.2.0"></script>
 </head>
 <body>
 <!-- Cabecera fija en todas las pantallas -->
 <header id="cab">
-  <button id="volver" class="ghost" aria-label="Volver" hidden><svg class="i"><use href="#i-atras"/></svg><span>Volver</span></button>
+  <button id="volver" class="ghost" data-t-aria="volver" aria-label="Volver" hidden><svg class="i"><use href="#i-atras"/></svg><span data-t="volver">Volver</span></button>
   <div id="marca"><span id="marca-nombre">Residencial Benahavís</span><span id="marca-sub">Comunidad privada · 11 viviendas</span></div>
-  <span class="relleno"></span>
-  <button id="dianoche" class="redondo" aria-label="Cambiar entre día y noche"><svg class="i"><use id="dn-icono" href="#i-sol"/></svg></button>
-  <a id="tel" href="tel:+34600000000"><svg class="i"><use href="#i-tel"/></svg><span id="tel-txt">+34 600 000 000</span></a>
-  <button id="llamada" class="oro">Pedir llamada</button>
+  <span class="corte-fila"></span>
+  <p id="ficticia" data-t="ficticia">Promoción ficticia, hecha por Home View 3D como muestra</p>
+  <button id="dianoche" class="redondo" data-t-aria="diaNoche" aria-label="Cambiar entre día y noche"><svg class="i"><use id="dn-icono" href="#i-sol"/></svg></button>
+  <div id="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-idioma="es" lang="es" aria-label="Español">ES</button><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button></div>
+  <a id="tel" href="tel:+34685494982" data-t-aria="llamarHv3d"><svg class="i"><use href="#i-tel"/></svg><span id="tel-txt"><span>Home View 3D</span> <span>+34 685 49 49 82</span></span></a>
+  <button id="llamada" class="oro" data-t="pedirLlamada">Pedir llamada</button>
 </header>
 
 <main id="app">
   <!-- 1. MASTERPLAN -->
   <section id="p1" class="pantalla">
-    <div class="escenario" id="esc1">
-      <img id="aerea-dia" class="fondo" alt="Vista aérea de la urbanización" draggable="false">
+    <div class="mapa" id="mapa"><div class="marco"><div class="escenario" id="esc1">
+      <img id="aerea-dia" class="fondo" data-t-alt="altAerea" alt="Vista aérea de la urbanización" draggable="false">
       <img id="aerea-noche" class="fondo noche-img" alt="" draggable="false">
       <div id="pins1"></div>
-    </div>
+    </div></div></div>
     <div class="panel-filtro" id="filtros"></div>
-    <div class="arriba-dcha"><button id="poi" class="redondo" aria-label="Puntos de interés"><svg class="i"><use href="#i-pin"/></svg></button></div>
+    <div class="arriba-dcha"><button id="poi" class="redondo" data-t-aria="puntosInteres" aria-label="Puntos de interés"><svg class="i"><use href="#i-pin"/></svg></button></div>
     <div id="pois"></div>
     <div id="tarjeta" class="tarjeta" hidden></div>
-    <div class="pie-centro" id="pista1">Selecciona una vivienda</div>
+    <div class="pie-centro" id="pista1"><span class="solo-ancho" data-t="eligeCasa">Selecciona una vivienda</span><span class="solo-vertical" data-t="eligeDesliza">Elige una casa. Desliza para verlas todas.</span></div>
   </section>
 
   <!-- 2. CASA -->
   <section id="p2" class="pantalla" hidden>
     <div class="escenario" id="esc2">
-      <img id="corte" class="fondo" alt="Vista cenital de la vivienda con corte por planta" draggable="false">
+      <img id="corte" class="fondo" data-t-alt="altCorte" alt="Vista desde arriba de la vivienda, abierta por la planta elegida" draggable="false">
       <div id="pins2"></div>
     </div>
     <aside class="panel izq" id="panel-casa">
       <div id="axo" class="axo" aria-hidden="true"></div>
-      <div class="fila"><b id="c-nombre">Casa 4</b><span id="c-estado" class="insignia"></span></div>
+      <div class="fila"><b id="c-nombre"></b><span id="c-estado" class="insignia"></span></div>
       <div id="c-datos" class="suave"></div>
       <div id="c-precio" class="precio"></div>
-      <button id="ver-plano" class="oro bloque">Ver plano</button>
-      <button id="galeria" class="ghost bloque">Galería</button>
+      <button id="ver-plano" class="oro bloque" data-t="verPlano">Ver plano</button>
+      <button id="galeria" class="ghost bloque" data-t="galeria">Galería</button>
     </aside>
-    <nav class="niveles dcha" id="niv2" aria-label="Plantas"></nav>
+    <nav class="niveles dcha" id="niv2" data-t-aria="plantasNav" aria-label="Plantas"></nav>
   </section>
 
   <!-- 3. PLANTAS Y FICHA -->
   <section id="p3" class="pantalla" hidden>
     <div class="escenario velado" id="esc3"><img id="fondo3" class="fondo" alt="" draggable="false"></div>
     <div class="panel plano">
-      <nav class="niveles fila-niv" id="niv3" aria-label="Plantas"></nav>
+      <nav class="niveles fila-niv" id="niv3" data-t-aria="plantasNav" aria-label="Plantas"></nav>
       <div id="plano" class="plano-caja"></div>
-      <div class="suave centro" id="plano-pie">Toca una estancia para ver su render</div>
+      <div class="suave centro" id="plano-pie" data-t="tocaEstancia">Toca una estancia para ver su render</div>
     </div>
     <aside class="panel ficha" id="ficha">
-      <div class="fila"><b id="f-nombre">Casa 4</b><span id="f-estado" class="insignia"></span></div>
+      <div class="fila"><b id="f-nombre"></b><span id="f-estado" class="insignia"></span></div>
       <div id="f-precio" class="precio"></div>
       <dl class="datos" id="f-datos"></dl>
-      <div class="fila botones"><button id="ver-est" class="ghost">Ver estancias</button><button id="galeria2" class="ghost">Galería</button></div>
-      <div class="agente"><div class="avatar">AC</div><div><div id="ag-nombre">Agente comercial</div><div class="suave" id="ag-resp">Te llamamos en 15 min</div></div></div>
-      <label class="campo"><span class="sr">Tu teléfono</span><input id="f-tel" type="tel" inputmode="tel" placeholder="Tu teléfono" autocomplete="tel"></label>
-      <button id="f-llamada" class="oro bloque">Pedir llamada</button>
+      <div class="fila botones"><button id="ver-est" class="ghost" data-t="verEstancias">Ver estancias</button><button id="galeria2" class="ghost" data-t="galeria">Galería</button></div>
+      <div class="agente"><div class="avatar" data-t="agenteSigla" aria-hidden="true">AC</div><div><div data-t="agente">Agente comercial</div><div class="suave" data-t="agenteNota">Aquí va el contacto de la promotora</div></div></div>
+      <label class="campo"><span class="sr" data-t="tuTelefono">Tu teléfono</span><input id="f-tel" type="tel" inputmode="tel" data-t-ph="tuTelefono" placeholder="Tu teléfono" autocomplete="tel"></label>
+      <button id="f-llamada" class="oro bloque" data-t="pedirLlamada">Pedir llamada</button>
+      <div class="suave pequeno centro nota-demo" data-t="demoCorto">Demostración: no se envía nada.</div>
     </aside>
   </section>
 
   <!-- 4. ESTANCIA -->
   <section id="p4" class="pantalla" hidden>
     <div class="escenario" id="esc4"><img id="est-img" class="fondo" alt="" draggable="false"></div>
-    <div class="titulo-est"><div id="e-nombre">Salón</div><div id="e-sub" class="suave"></div></div>
-    <button id="cerrar" class="redondo arriba-dcha-b" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="titulo-est"><div id="e-nombre"></div><div id="e-sub" class="suave"></div></div>
+    <button id="cerrar" class="redondo arriba-dcha-b" data-t-aria="cerrar" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
     <div id="miniaturas" class="miniaturas"></div>
     <div class="minimapa panel"><div id="mini"></div></div>
   </section>
@@ -82,15 +87,24 @@
 
 <!-- Modales -->
 <div id="modal" class="modal" hidden><div class="modal-caja panel" role="dialog" aria-modal="true" aria-labelledby="m-titulo">
-  <button class="redondo cerrar-modal" data-cerrar aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
-  <h2 id="m-titulo">Pedir llamada</h2>
-  <p class="suave">Déjanos tu teléfono y un asesor te llama en unos minutos.</p>
-  <label class="campo"><span class="sr">Nombre</span><input id="m-nombre" type="text" placeholder="Nombre" autocomplete="name"></label>
-  <label class="campo"><span class="sr">Teléfono</span><input id="m-tel" type="tel" inputmode="tel" placeholder="Teléfono" autocomplete="tel"></label>
-  <button id="m-enviar" class="oro bloque">Enviar solicitud</button>
-  <p class="suave pequeno">Demostración: la solicitud no se envía a ningún sitio. Conecta <code>enviarSolicitud()</code> en <code>app.js</code> a tu CRM.</p>
+  <button class="redondo cerrar-modal" data-cerrar data-t-aria="cerrar" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+  <!-- Es una demostración: el formulario no envía ni guarda nada -->
+  <div id="m-pedir">
+    <h2 id="m-titulo" data-t="pedirLlamada">Pedir llamada</h2>
+    <p class="suave" data-t="demoIntro">Así pediría una llamada un comprador. Es una demostración: no se envía nada.</p>
+    <label class="campo"><span class="sr" data-t="nombre">Nombre</span><input id="m-nombre" type="text" data-t-ph="nombre" placeholder="Nombre" autocomplete="name"></label>
+    <label class="campo"><span class="sr" data-t="telefono">Teléfono</span><input id="m-tel" type="tel" inputmode="tel" data-t-ph="telefono" placeholder="Teléfono" autocomplete="tel"></label>
+    <button id="m-enviar" class="oro bloque" data-t="enviar">Enviar solicitud</button>
+  </div>
+  <div id="m-hecho" hidden>
+    <h2 id="m-hecho-titulo" tabindex="-1" data-t="noEnviadoTitulo">No se ha enviado nada</h2>
+    <p data-t="noEnviadoTexto">Esto es una demostración. Tus datos no se han enviado ni guardado.</p>
+    <p class="suave" data-t="hablarHv3d">Para hablar con Home View 3D, la empresa que ha hecho esta muestra:</p>
+    <a id="m-hv3d" class="oro bloque" href="tel:+34685494982" data-t-aria="llamarHv3d"><svg class="i"><use href="#i-tel"/></svg>+34 685 49 49 82</a>
+    <button class="ghost bloque" data-cerrar data-t="cerrar">Cerrar</button>
+  </div>
 </div></div>
-<div id="lightbox" class="modal oscuro" hidden><button class="redondo cerrar-modal" data-cerrar aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button><div id="lb-grid" class="lb-grid"></div></div>
+<div id="lightbox" class="modal oscuro" role="dialog" aria-modal="true" data-t-aria="galeria" hidden><button class="redondo cerrar-modal" data-cerrar data-t-aria="cerrar" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button><div id="lb-grid" class="lb-grid"></div></div>
 <div id="aviso" class="aviso" role="status" hidden></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -103,7 +117,7 @@
   <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
 </svg>
 
-<script src="data.js?v=0.1.4"></script>
-<script src="app.js?v=0.1.4"></script>
+<script src="data.js?v=0.2.0"></script>
+<script src="app.js?v=0.2.0"></script>
 </body>
 </html>
