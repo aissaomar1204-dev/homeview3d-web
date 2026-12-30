@@ -52,7 +52,9 @@
     if (r.n) { var c = casaPorNum(r.n); if (!c) { r = { p: 1 }; } else st.casa = c; }
     if (r.nivel && nivelPorId(r.nivel)) st.nivel = r.nivel;
     if (r.est) st.est = r.est;
+    var entraEn1 = r.p === 1 && $('p1').hidden;
     ['p1', 'p2', 'p3', 'p4'].forEach(function (id, i) { $(id).hidden = (i + 1 !== r.p); });
+    if (entraEn1) { separar1(); centrar1(); }
     $('volver').hidden = r.p === 1;
     $('cab').style.opacity = r.p === 4 ? '.92' : '1';
     if (r.p === 1) pintar1();
@@ -70,17 +72,33 @@
     nn.onerror = function () { document.body.classList.add('sin-noche'); }; nn.src = RW + '12_aerea_noche.jpg';
     rotular1();
   }
+  /* En vertical la vista aérea no cabe a lo ancho y se desliza con el dedo. Empieza en las casas 1 a 7 o, al volver de una casa, en esa casa. */
+  var vertical = window.matchMedia('(max-aspect-ratio:1/1)');   /* la misma condición que en estilos.css */
+  function centrar1() {
+    var x = st.casa && st.casa.pin_aerea ? st.casa.pin_aerea.x : 0.628, e = $('esc1');
+    $('mapa').scrollLeft = vertical.matches ? x * e.offsetWidth + e.offsetLeft - $('mapa').clientWidth / 2 : 0;
+  }
+  /* Los botones de cada fila de casas se abren desde el centro de la fila hasta que no se pisan (sobre todo del 8 al 11) */
+  function separar1() {
+    var W = $('esc1').offsetWidth, H = $('esc1').offsetHeight, filas = {}; if (!W) return;
+    Array.prototype.forEach.call($('pins1').querySelectorAll('.pin'), function (b) { var c = casaPorNum(b.getAttribute('data-n')); (filas[c.fila] = filas[c.fila] || []).push({ b: b, p: c.pin_aerea }); });
+    Object.keys(filas).forEach(function (f) {
+      var g = filas[f], a = g[0].p, z = g[g.length - 1].p, mx = (a.x + z.x) / 2, my = (a.y + z.y) / 2;
+      var paso = Math.sqrt(Math.pow((z.x - a.x) * W, 2) + Math.pow((z.y - a.y) * H, 2)) / (g.length - 1), k = Math.max(1, (g[0].b.offsetWidth + 4) / paso);
+      g.forEach(function (o) { o.b.style.left = ((mx + (o.p.x - mx) * k) * 100) + '%'; o.b.style.top = ((my + (o.p.y - my) * k) * 100) + '%'; });
+    });
+  }
   function rotular1() {                        /* se repite al cambiar de idioma */
     var box = $('pins1'); box.innerHTML = '';
     CASAS.forEach(function (c) {
       if (!c.pin_aerea) return;
       var b = el('button', { 'class': 'pin ' + c.estado, text: c.numero, 'data-n': c.numero, 'aria-label': X.t.casa(c.numero) + ', ' + X.t.estados[c.estado] }, box);
-      b.style.left = (c.pin_aerea.x * 100) + '%'; b.style.top = (c.pin_aerea.y * 100) + '%';
       b.addEventListener('click', function () { ir('#/casa/' + c.numero); });
       b.addEventListener('mouseenter', function () { tarjeta(c, b); });
       b.addEventListener('focus', function () { tarjeta(c, b); });
       b.addEventListener('mouseleave', ocultarTarjeta); b.addEventListener('blur', ocultarTarjeta);
     });
+    separar1();
     P.amenidades.forEach(function (a) {
       if (!a.pin_aerea || a.pin_aerea.y > 0.98) return;
       var tx = X.t.amenidades ? X.t.amenidades[a.id] : [a.nombre, a.descripcion];
@@ -90,7 +108,7 @@
     var po = $('pois'); po.innerHTML = '';
     P.puntos_interes.forEach(function (p) {
       var e = el('div', { 'class': 'poi', text: (X.t.puntos ? X.t.puntos[p.id] : p.nombre) + ' · ' + p.detalle }, po);
-      e.style.left = (p.ancla_aerea.x * 100) + '%'; e.style.top = (p.ancla_aerea.y * 100) + '%';
+      e.style.left = 'clamp(72px,' + (p.ancla_aerea.x * 100) + '%,calc(100% - 72px))'; e.style.top = (p.ancla_aerea.y * 100) + '%';
     });
   }
   function tarjeta(c, pin) {
@@ -136,6 +154,7 @@
       var i = el('img', { alt: '', draggable: 'false', 'class': k === st.nivel ? 'sel' : 'otro' }, ax); i.src = IMG + 'axonometria/axo_' + k + '.png'; i.onerror = function () { i.style.display = 'none'; };
     });
     var cor = $('corte'); cor.classList.toggle('flip', c.espejo);
+    $('p2').style.setProperty('--bg', 'url(' + IMG + 'cenitales/casa_corte_' + st.nivel + '.jpg)');
     setImg(cor, [IMG + 'cenitales/casa_corte_' + st.nivel + '.jpg', IMG + 'guias_blender/casa4_corte_' + (st.nivel) + '.png', RW + '10_aerea.jpg']);
     botonesNivel($('niv2'), function (id) { ir('#/casa/' + c.numero + '/n/' + id); });
     var box = $('pins2'); box.innerHTML = '';
@@ -255,5 +274,7 @@
   /* ------------------------------------------------------------ arranque */
   function subtitulo() { $('marca-sub').textContent = X.t.subtitulo(P.cifras.viviendas); }
   X.aplicar(); $('marca-nombre').textContent = P.nombre; subtitulo();
-  inicial1(); pintar();
+  inicial1(); pintar(); centrar1();
+  window.addEventListener('resize', separar1);
+  if (vertical.addEventListener) vertical.addEventListener('change', centrar1); else vertical.addListener(centrar1);   /* al girar el móvil */
 })();

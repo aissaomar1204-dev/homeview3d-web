@@ -6,7 +6,7 @@
   --alto-cab:56px; --radio:14px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--fondo);color:var(--texto);font-family:var(--fuente);font-size:14px;line-height:1.35;overflow:hidden;-webkit-font-smoothing:antialiased}
+html,body{margin:0;height:100%;overscroll-behavior-x:none;background:var(--fondo);color:var(--texto);font-family:var(--fuente);font-size:14px;line-height:1.35;overflow:hidden;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 [hidden]{display:none!important}
 .cargando body{visibility:hidden}   /* hasta que textos.js pone el idioma */
@@ -65,6 +65,8 @@ body.noche #corte,body.noche #est-img,body.noche #fondo3{filter:brightness(.62) 
 .axo img.otro{opacity:.34}
 
 /* ---------- 1 masterplan ---------- */
+.mapa,.marco{position:absolute;inset:0;overflow:hidden}
+.solo-vertical{display:none}
 .pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(18,20,18,.88);border:3px solid var(--oro);display:flex;align-items:center;justify-content:center;
   font-weight:600;font-size:12px;color:#fff;z-index:4;box-shadow:0 2px 10px rgba(0,0,0,.5);transition:transform .15s,opacity .25s}
 .pin:hover,.pin:focus-visible{transform:scale(1.22);outline:none;z-index:6}
@@ -173,6 +175,14 @@ a.oro{text-decoration:none} #m-hecho .ghost.bloque{margin-top:8px;justify-conten
   .agente,#ag-resp{display:none} .datos div{padding:3px 0} .panel.ficha{width:230px}
   .pin{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:11px} .pie-centro{display:none}
 }
+/* pantalla más alta que ancha: la vista aérea se desliza de lado para llegar a las 11 casas (app.js, centrar1) */
+@media (max-aspect-ratio:1/1){
+  .mapa{overflow:auto hidden}   /* sin overscroll-behavior aquí: lo lleva html, y si se pone también aquí, Chrome vuelve a la página anterior al llegar al tope */
+  /* solo se recorre la parte de la foto con casas (del 12 % al 78 %): en los dos extremos quedan casas a la vista */
+  .marco{--foto:max(100vw,calc(100dvh * 16 / 9));right:auto;width:calc(var(--foto) * .66)} .marco .escenario{left:calc(var(--foto) * -.12);top:0;transform:none}
+  .solo-ancho{display:none} .solo-vertical{display:inline}
+  #pista1{width:max-content;max-width:calc(100vw - 20px);color:var(--texto);background:rgba(18,20,18,.82);text-align:center;letter-spacing:.02em}
+}
 /* móvil en vertical: la cabecera pasa a dos filas (botones; aviso y contacto) y el plano y la ficha van uno debajo del otro */
 @media (max-width:700px) and (orientation:portrait){
   :root{--alto-cab:92px}
@@ -184,11 +194,16 @@ a.oro{text-decoration:none} #m-hecho .ghost.bloque{margin-top:8px;justify-conten
   .corte-fila{display:block;order:1;flex-basis:100%!important;height:0}
   #ficticia{order:2;flex:1 1 0!important;margin:0;padding:4px 8px;font-size:11.5px}
   #tel{order:3;gap:5px;font-size:11.5px;line-height:1.25;padding:4px 8px;border-radius:9px;background:rgba(18,20,18,.82);border:1px solid var(--panel-borde)} #tel-txt{display:block} #tel-txt span{display:block;margin:0!important}
-  .panel.izq .axo{height:112px} .niveles.dcha .ghost{padding:6px 9px;font-size:12px}
+  /* casa: la planta entera a lo ancho, con todas sus cámaras, y la ficha debajo. --ficha es el alto aproximado de esa ficha */
+  #p2{--ficha:200px} #p2::before{content:"";position:absolute;inset:-30px;background:var(--bg) center/cover;filter:blur(26px) brightness(.45)}
+  #esc2{width:200vw;height:112.5vw;top:calc((var(--alto-cab) + 100dvh - var(--ficha))/2);transform:translate(-46.3%,-50%)}
+  .panel.izq{left:10px;right:10px;top:auto;bottom:14px;width:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+  .panel.izq .axo{grid-row:1/4;height:112px;margin:0 0 8px} .panel.izq .fila,#c-datos,#c-precio{grid-column:2} .panel.izq .ghost.bloque{margin:0}
+  .niveles.dcha{left:10px;right:10px;flex-direction:row;gap:5px}
   #p3{overflow-y:auto} #p3 .escenario{position:fixed}
   .panel.plano,.panel.ficha{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;max-height:none;margin:0 10px 10px;overflow:visible}
   .panel.plano{margin-top:calc(var(--alto-cab) + 8px);padding:8px} .plano-caja{flex:none;padding:2px} .plano-caja svg{height:auto}
-  .niveles.fila-niv{flex-wrap:nowrap;gap:5px} .niveles.fila-niv .ghost{flex:1 1 auto;justify-content:center;padding:7px 4px;font-size:12px;white-space:nowrap}
+  .niveles.fila-niv{flex-wrap:nowrap;gap:5px} .niveles .ghost{flex:1 1 auto;justify-content:center;padding:7px 4px;font-size:12px;white-space:nowrap}
 }
 @media (max-width:700px) and (orientation:landscape){#volver span{display:none}}
 @media (max-height:520px){#ficticia{font-size:11.5px;padding:3px 9px} #idioma button{height:24px;min-width:28px}}

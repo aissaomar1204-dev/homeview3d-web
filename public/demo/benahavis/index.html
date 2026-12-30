@@ -26,16 +26,16 @@
 <main id="app">
   <!-- 1. MASTERPLAN -->
   <section id="p1" class="pantalla">
-    <div class="escenario" id="esc1">
+    <div class="mapa" id="mapa"><div class="marco"><div class="escenario" id="esc1">
       <img id="aerea-dia" class="fondo" data-t-alt="altAerea" alt="Vista aérea de la urbanización" draggable="false">
       <img id="aerea-noche" class="fondo noche-img" alt="" draggable="false">
       <div id="pins1"></div>
-    </div>
+    </div></div></div>
     <div class="panel-filtro" id="filtros"></div>
     <div class="arriba-dcha"><button id="poi" class="redondo" data-t-aria="puntosInteres" aria-label="Puntos de interés"><svg class="i"><use href="#i-pin"/></svg></button></div>
     <div id="pois"></div>
     <div id="tarjeta" class="tarjeta" hidden></div>
-    <div class="pie-centro" id="pista1" data-t="eligeCasa">Selecciona una vivienda</div>
+    <div class="pie-centro" id="pista1"><span class="solo-ancho" data-t="eligeCasa">Selecciona una vivienda</span><span class="solo-vertical" data-t="eligeDesliza">Elige una casa. Desliza para verlas todas.</span></div>
   </section>
 
   <!-- 2. CASA -->
